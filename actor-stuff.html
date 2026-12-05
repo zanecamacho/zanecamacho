@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Actor Stuff - Zane Camacho</title>
   <meta name="description" content="Home of my headshots, archival stills, and reel.">
-  <meta name="theme-color" content="#1E3FD8">
+  <meta name="theme-color" content="#23315A">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,10 +17,10 @@
 
   <div class="shell">
     <header class="banner">
-      <p class="today" id="today"></p>
       <div class="banner-text">
-        <h1 class="logo sub">
-          <span class="first">ZANE CAMACHO</span>
+        <h1 class="logo sub" aria-label="Zane Camacho">
+          <span class="first" aria-hidden="true"><b>Z</b><b>A</b><b>N</b><b>E</b></span>
+          <span class="last" aria-hidden="true">CAMACHO</span>
         </h1>
         <p class="tagline">actor stuff: reels, stills, resume</p>
       </div>
@@ -38,14 +38,14 @@
 
     <div class="page">
       <main id="main" class="stack">
-        <section class="panel p-emerald" aria-labelledby="resume-h">
+        <section class="panel p-teal" aria-labelledby="resume-h">
           <h2 id="resume-h">Resume</h2>
           <div class="panel-body">
             <a class="btn" href="https://drive.google.com/file/d/0BxyRW5o3-82gWS1rWU5MSGRaSWs/view?usp=sharing&resourcekey=0-rQnb1BGQ7PQhyA3hdQEgvg">Open resume</a>
           </div>
         </section>
 
-        <section class="panel p-ruby" id="reels" aria-labelledby="reels-h">
+        <section class="panel p-cranberry" id="reels" aria-labelledby="reels-h">
           <h2 id="reels-h">Reels</h2>
           <div class="panel-body reels">
             <div>
@@ -68,7 +68,7 @@
           </div>
         </section>
 
-        <section class="panel p-orange" id="stills" aria-labelledby="stills-h">
+        <section class="panel p-mustard" id="stills" aria-labelledby="stills-h">
           <h2 id="stills-h">Stills</h2>
           <div class="panel-body">
             <!-- NOTE: these images live on Univer.se's image server and will disappear when it shuts down.
@@ -87,7 +87,7 @@
           </div>
         </section>
 
-        <section class="panel p-amethyst" aria-labelledby="c-h">
+        <section class="panel p-orchid" aria-labelledby="c-h">
           <h2 id="c-h">Contact</h2>
           <div class="panel-body contact">
             <a class="btn" href="mailto:contactzanec@gmail.com">Contact me</a>
@@ -99,7 +99,7 @@
   </div>
 
   <footer>
-    <p>You are visitor <span class="counter" id="counter" aria-label="visitor counter"><b>0</b><b>0</b><b>1</b><b>3</b><b>3</b><b>7</b></span></p>
+    <p>You are visitor <span class="counter" aria-label="visitor counter: 24601"><b>2</b><b>4</b><b>6</b><b>0</b><b>1</b></span></p>
     <p class="badge">best viewed with: any browser, any year</p>
     <p>Built by hand in plain HTML. &copy; Zane Camacho</p>
   </footer>
