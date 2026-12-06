@@ -211,4 +211,47 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 .win>h2{text-transform:none}
 
 .win>h2{text-transform:lowercase}
-.tag:nth-child(4n+1){background:var(--navy)}
+
+/* ===== press box ===== */
+.pressbox{max-height:380px;overflow-y:auto;padding-right:10px;scrollbar-width:auto;scrollbar-color:var(--chrome) #1a0f2b}
+.pressbox::-webkit-scrollbar{width:16px;background:#1a0f2b}
+.pressbox::-webkit-scrollbar-thumb{background:var(--chrome);box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo)}
+.quote{margin:0 0 20px;padding:0 0 18px;border-bottom:2px dashed #3a2c63}
+.quote:last-child{border-bottom:0;margin-bottom:0}
+.quote blockquote{margin:0}
+.quote blockquote p{margin:0 0 8px;font-size:18px;line-height:1.4;color:var(--cream)}
+.quote figcaption{font-size:14px;color:var(--mustard)}
+.quote figcaption span{color:#8d7fb0;font-size:13px}
+.quote figcaption a{color:var(--pink)}
+.pressnote{margin:12px 0 0;color:#8d7fb0;font-size:13px}
+
+/* ===== avatars: no border, no shadow, light wobble on hover ===== */
+.av{display:block;height:auto;width:auto;border:0;box-shadow:none;filter:none;image-rendering:auto;transform-origin:50% 100%}
+.av-side{height:210px;max-width:100%;object-fit:contain;margin-top:auto;align-self:center}
+.spot{position:relative}
+.spot>.av-spot{position:absolute;right:18px;bottom:2px;height:170px;z-index:3}
+.av:hover,.av.is-wobbling{animation:wobble 1.2s steps(1,end) infinite}
+@keyframes wobble{0%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}100%{transform:rotate(3deg)}}
+@media (max-width:900px){.av-side{height:170px;margin-top:6px}}
+@media (max-width:560px){.spot>.av-spot{height:110px;right:8px}}
+@media (prefers-reduced-motion:reduce){.av:hover,.av.is-wobbling{animation:none}}
+.spot>.av-spot.sm{height:112px;right:24px}
+
+/* v3.9: all avatars live in the sidebars (3 left, 4 right) */
+.avs{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:16px}
+.avs .av{height:170px;max-width:100%;object-fit:contain;margin:0}
+.side.l .avs .av{height:180px}
+@media (max-width:900px){.avs{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin-top:8px}.avs .av,.side.l .avs .av{height:130px}}
+@media (max-width:560px){.avs .av,.side.l .avs .av{height:100px}}
+
+/* v3.10: 3 + 3, spread up the sidebars */
+.avs{flex:1;margin-top:0;justify-content:space-evenly;gap:18px;padding-top:24px}
+.avs .av,.side.l .avs .av{height:190px}
+@media (max-width:900px){.avs{flex:none;justify-content:center}.avs .av,.side.l .avs .av{height:130px}}
+@media (max-width:560px){.avs .av,.side.l .avs .av{height:100px}}
+
+/* v3.11: both sidebars share one grid so avatars line up row for row */
+.side{display:grid;grid-template-rows:auto 1fr;gap:0}
+.side .top{min-height:330px;display:flex;flex-direction:column;gap:14px}
+.side .avs{align-self:stretch}
+@media (max-width:900px){.side{display:flex}.side .top{min-height:0}}

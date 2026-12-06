@@ -28,3 +28,15 @@
     box.appendChild(f);
   });
 })();
+
+// Avatars wobble on hover. Touch screens have no hover, so a tap starts it for a few seconds.
+(function () {
+  var timers = new WeakMap();
+  Array.prototype.forEach.call(document.querySelectorAll(".av"), function (img) {
+    img.addEventListener("touchstart", function () {
+      img.classList.add("is-wobbling");
+      clearTimeout(timers.get(img));
+      timers.set(img, setTimeout(function () { img.classList.remove("is-wobbling"); }, 3200));
+    }, { passive: true });
+  });
+})();
