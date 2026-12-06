@@ -40,3 +40,15 @@
     }, { passive: true });
   });
 })();
+
+// The face in the title spins once when hovered. On touch screens a tap does it.
+(function () {
+  var face = document.querySelector(".hero-face");
+  if (!face) return;
+  face.addEventListener("touchstart", function () {
+    face.classList.remove("is-spinning");
+    void face.offsetWidth;
+    face.classList.add("is-spinning");
+  }, { passive: true });
+  face.addEventListener("animationend", function () { face.classList.remove("is-spinning"); });
+})();

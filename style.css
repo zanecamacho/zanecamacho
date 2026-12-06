@@ -255,3 +255,16 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 .side .top{min-height:330px;display:flex;flex-direction:column;gap:14px}
 .side .avs{align-self:stretch}
 @media (max-width:900px){.side{display:flex}.side .top{min-height:0}}
+
+/* v3.19: tighter title area */
+.main{gap:14px;padding-top:12px}
+.hero{margin:0 auto}
+.crawl{margin-top:0}
+
+/* v3.20: face is its own image so it can spin */
+.hero-wrap{position:relative;width:100%;margin:0 auto}
+.hero-wrap .hero{display:block;width:100%;height:auto;margin:0}
+.hero-face{position:absolute;left:90.469%;top:2.222%;width:8.504%;height:auto;transform:rotate(-15deg);transform-origin:50% 50%;image-rendering:auto;cursor:pointer}
+.hero-face:hover,.hero-face.is-spinning{animation:faceSpin .9s steps(12,end) 1}
+@keyframes faceSpin{from{transform:rotate(-15deg)}to{transform:rotate(345deg)}}
+@media (prefers-reduced-motion:reduce){.hero-face:hover,.hero-face.is-spinning{animation:none}}
