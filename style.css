@@ -344,3 +344,5 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
   .golist a img{width:17px}
 }
 @media (max-width:380px){.golist a{font-size:11px;gap:4px}.golist a img{width:14px}}
+
+.seek{margin-top:14px}.seek img{display:block;image-rendering:pixelated;max-width:100%;height:auto}
