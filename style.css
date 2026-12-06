@@ -354,3 +354,7 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 .big3 img{display:block;width:84px;max-width:100%;height:auto;margin:0 auto 5px;image-rendering:pixelated}
 .big3 span{display:block;font:700 10px "Silkscreen","Pixelify Sans",monospace;color:var(--cream);text-transform:lowercase;letter-spacing:.3px}
 @media (max-width:380px){.big3 img{width:60px}.big3 span{font-size:9px}}
+
+/* v3.59 bigger avatars */
+.avs .av,.side.l .avs .av{height:142px}
+@media (max-width:900px){.avs .av,.side.l .avs .av{height:88px}}
