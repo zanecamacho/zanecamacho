@@ -43,17 +43,42 @@ a:focus-visible, button:focus-visible {
 .skip { position: absolute; left: -999px; top: 0; background: var(--mustard); padding: 6px 10px; z-index: 10; }
 .skip:focus { left: 0; }
 
-/* ---------- page shell ---------- */
-.shell {
-  max-width: 1020px;
+/* ---------- pixel corners ----------
+   Boxes are cut with a stair-step clip-path. A drop-shadow filter on a PARENT
+   follows that stepped outline, so the shadow is pixelated too.
+   --s is the size of one "pixel" step and also the border thickness. */
+.shell-wrap {
+  width: min(1020px, calc(100% - 20px));
   margin: 22px auto 0;
+  filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, .45));
+}
+.shell {
+  --s: 6px;
+  --s2: calc(var(--s) * 2);
+  padding: var(--s);
+  background: var(--mustard);
+  clip-path: polygon(
+    0 var(--s2), var(--s) var(--s2), var(--s) var(--s), var(--s2) var(--s), var(--s2) 0,
+    calc(100% - var(--s2)) 0, calc(100% - var(--s2)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) var(--s2), 100% var(--s2),
+    100% calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s2)) calc(100% - var(--s)), calc(100% - var(--s2)) 100%,
+    var(--s2) 100%, var(--s2) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--s2)), 0 calc(100% - var(--s2)));
+}
+/* inner content gets the same steps so the border stays an even thickness */
+.shell > .banner {
+  clip-path: polygon(
+    0 var(--s2), var(--s) var(--s2), var(--s) var(--s), var(--s2) var(--s), var(--s2) 0,
+    calc(100% - var(--s2)) 0, calc(100% - var(--s2)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) var(--s2), 100% var(--s2),
+    100% 100%, 0 100%);
+}
+.shell > .page {
   background: var(--white);
-  border: 6px solid var(--mustard);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, .4);
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s2)) calc(100% - var(--s)), calc(100% - var(--s2)) 100%,
+    var(--s2) 100%, var(--s2) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--s2)), 0 calc(100% - var(--s2)));
 }
 .page { padding: 22px; }
+.stack { filter: drop-shadow(6px 6px 0 rgba(35, 49, 90, .42)); }
 .stack > * + * { margin-top: 22px; }
 
 /* ---------- header banner ---------- */
@@ -62,26 +87,27 @@ a:focus-visible, button:focus-visible {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  min-height: 240px;
-  padding: 18px 24px 0;
+  padding: 34px 28px 0;
   background-color: var(--teal);
   /* dither pattern, like old pixel-art backgrounds */
   background-image: conic-gradient(rgba(0,0,0,.28) 25%, transparent 0 50%, rgba(0,0,0,.28) 0 75%, transparent 0);
   background-size: 6px 6px;
 }
-.banner-text { align-self: flex-end; padding-bottom: 20px; }
+.banner-text { align-self: flex-end; padding-bottom: 22px; min-width: 0; }
 
-/* ---------- the name: chunky pixel letters, stepped 3D extrusion ---------- */
+/* ---------- the name: huge pixel letters, stepped 3D extrusion ---------- */
 .logo {
-  margin: 0 0 18px;
+  position: relative;
+  width: fit-content;
+  margin: 0 0 20px;
   font-family: "Press Start 2P", "Courier New", monospace;
   font-weight: 400;
   line-height: 1;
 }
-.logo span { display: block; }
+.logo > span { display: block; }
 .logo .first {
-  font-size: clamp(38px, 8vw, 84px);
-  letter-spacing: 2px;
+  font-size: clamp(44px, 14vw, 148px);
+  letter-spacing: .03em;
   white-space: nowrap;
 }
 .logo .first b {
@@ -89,46 +115,68 @@ a:focus-visible, button:focus-visible {
   font-weight: 400;
   color: var(--mustard);
   text-shadow:
-    3px 3px 0 var(--orchid), 6px 6px 0 var(--orchid), 9px 9px 0 var(--ink),
-    3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink),
-    3px 3px 0 var(--ink), -3px -3px 0 var(--ink), 3px -3px 0 var(--ink), -3px 3px 0 var(--ink);
+    .035em .035em 0 var(--orchid), .07em .07em 0 var(--orchid), .105em .105em 0 var(--ink),
+    .03em 0 0 var(--ink), -.03em 0 0 var(--ink), 0 .03em 0 var(--ink), 0 -.03em 0 var(--ink),
+    .03em .03em 0 var(--ink), -.03em -.03em 0 var(--ink), .03em -.03em 0 var(--ink), -.03em .03em 0 var(--ink);
 }
-.logo .first b:nth-child(2) { color: var(--hotpink); transform: translateY(-6px); }
-.logo .first b:nth-child(3) { color: var(--cream); transform: translateY(3px); }
-.logo .first b:nth-child(4) { color: var(--mustard); transform: translateY(-3px); }
+.logo .first b:nth-child(2) { color: var(--hotpink); transform: translateY(-.05em); }
+.logo .first b:nth-child(3) { color: var(--cream); transform: translateY(.03em); }
+.logo .first b:nth-child(4) { color: var(--mustard); transform: translateY(-.03em); }
 .logo .last {
-  margin-top: 16px;
-  font-size: clamp(20px, 4.2vw, 44px);
-  letter-spacing: 3px;
+  margin-top: .45em;
+  font-size: clamp(25px, 8vw, 84px);
+  letter-spacing: .03em;
   white-space: nowrap;
   color: var(--cream);
   text-shadow:
-    3px 3px 0 var(--raspberry), 6px 6px 0 var(--raspberry), 9px 9px 0 var(--ink),
-    3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink),
-    3px 3px 0 var(--ink), -3px -3px 0 var(--ink), 3px -3px 0 var(--ink), -3px 3px 0 var(--ink);
+    .035em .035em 0 var(--raspberry), .07em .07em 0 var(--raspberry), .105em .105em 0 var(--ink),
+    .03em 0 0 var(--ink), -.03em 0 0 var(--ink), 0 .03em 0 var(--ink), 0 -.03em 0 var(--ink),
+    .03em .03em 0 var(--ink), -.03em -.03em 0 var(--ink), .03em -.03em 0 var(--ink), -.03em .03em 0 var(--ink);
 }
-.logo.sub .first { font-size: clamp(30px, 6vw, 60px); }
-.logo.sub .last  { font-size: clamp(16px, 3.2vw, 32px); }
+.logo.sub .first { font-size: clamp(36px, 10vw, 104px); }
+.logo.sub .last  { font-size: clamp(20px, 5.7vw, 59px); }
+
+/* ---------- pixel sparkles around the name ---------- */
+.spark {
+  position: absolute;
+  display: block;
+  width: 28px; height: 28px;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  animation: twinkle 3s steps(1, end) infinite;
+  pointer-events: none;
+}
+.k-cream   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cg fill='%23FFF3D9'%3E%3Crect x='3' y='0' width='1' height='7'/%3E%3Crect x='0' y='3' width='7' height='1'/%3E%3Crect x='2' y='2' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E"); }
+.k-mustard { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cg fill='%23F3A51A'%3E%3Crect x='3' y='0' width='1' height='7'/%3E%3Crect x='0' y='3' width='7' height='1'/%3E%3Crect x='2' y='2' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E"); }
+.k-pink    { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cg fill='%23F9216A'%3E%3Crect x='3' y='0' width='1' height='7'/%3E%3Crect x='0' y='3' width='7' height='1'/%3E%3Crect x='2' y='2' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E"); }
+.sp1 { top: -14%; left: -3%; width: 34px; height: 34px; }
+.sp2 { top: 4%;  right: -7%; width: 22px; height: 22px; animation-delay: -1s; }
+.sp3 { top: 47%; right: -10%; width: 26px; height: 26px; animation-delay: -2s; }
+.sp4 { bottom: 2%; right: -9%; width: 20px; height: 20px; animation-delay: -.5s; }
+.sp5 { top: -16%; left: 46%; width: 18px; height: 18px; animation-delay: -1.6s; }
+.sp6 { bottom: 4%; left: -6%; width: 24px; height: 24px; animation-delay: -2.4s; }
+@keyframes twinkle { 0% { opacity: 1; } 62% { opacity: .2; } 72% { opacity: 1; } }
 
 .tagline {
   display: inline-block;
-  margin: 0 0 14px;
-  padding: 5px 12px;
+  margin: 3px 3px 17px;
+  padding: 6px 12px;
   background: var(--raspberry);
   color: var(--white);
-  border: 3px solid var(--white);
   font: 700 15px/1.2 "Silkscreen", "Courier New", monospace;
+  box-shadow: 0 -3px 0 0 var(--white), 0 3px 0 0 var(--white), -3px 0 0 0 var(--white), 3px 0 0 0 var(--white);
 }
 .burst {
   display: inline-block;
-  margin: 0 0 14px 10px;
+  margin: 3px 3px 17px 14px;
   padding: 6px 14px;
   background: var(--mustard);
   color: var(--ink);
-  border: 3px solid var(--ink);
   text-decoration: none;
   font: 700 15px/1.2 "Silkscreen", "Courier New", monospace;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink);
+  filter: drop-shadow(4px 4px 0 var(--ink));
 }
 .burst:hover, .burst:focus-visible { background: var(--hotpink); color: var(--ink); }
 
@@ -167,19 +215,30 @@ a:focus-visible, button:focus-visible {
 .panel {
   --c: var(--mustard);
   --on: var(--ink);
-  background: var(--white);
-  border: 5px solid var(--c);
-  border-radius: 14px;
-  overflow: hidden;
+  --s: 4px;
+  --s2: calc(var(--s) * 2);
+  padding: 0 var(--s) var(--s);
+  background: var(--c);
+  clip-path: polygon(
+    0 var(--s2), var(--s) var(--s2), var(--s) var(--s), var(--s2) var(--s), var(--s2) 0,
+    calc(100% - var(--s2)) 0, calc(100% - var(--s2)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) var(--s2), 100% var(--s2),
+    100% calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s2)) calc(100% - var(--s)), calc(100% - var(--s2)) 100%,
+    var(--s2) 100%, var(--s2) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--s2)), 0 calc(100% - var(--s2)));
 }
 .panel > h2 {
   margin: 0;
-  padding: 8px 16px;
-  background: var(--c);
+  padding: 10px 14px 9px;
   color: var(--on);
   font: 700 20px/1.2 "Silkscreen", "Courier New", monospace;
 }
-.panel-body { padding: 16px; }
+.panel-body {
+  padding: 16px;
+  background: var(--white);
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s2)) calc(100% - var(--s)), calc(100% - var(--s2)) 100%,
+    var(--s2) 100%, var(--s2) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--s2)), 0 calc(100% - var(--s2)));
+}
 .panel-body > :first-child { margin-top: 0; }
 .panel-body > :last-child { margin-bottom: 0; }
 .p-mustard   { --c: var(--mustard);   --on: var(--ink); }
@@ -196,11 +255,16 @@ a:focus-visible, button:focus-visible {
 
 /* ---------- reel player (TV) ---------- */
 .tv {
+  --s: 4px;
+  --s2: calc(var(--s) * 2);
+  padding: 14px;
   background: #0B0716;
-  border: 6px solid var(--emerald);
-  border-radius: 16px;
-  padding: 10px;
-  box-shadow: 0 0 0 5px var(--mustard);
+  box-shadow: inset 0 0 0 8px var(--emerald);
+  clip-path: polygon(
+    0 var(--s2), var(--s) var(--s2), var(--s) var(--s), var(--s2) var(--s), var(--s2) 0,
+    calc(100% - var(--s2)) 0, calc(100% - var(--s2)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) var(--s2), 100% var(--s2),
+    100% calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s2)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s2)) calc(100% - var(--s)), calc(100% - var(--s2)) 100%,
+    var(--s2) 100%, var(--s2) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--s2)), 0 calc(100% - var(--s2)));
 }
 .screen {
   position: relative;
@@ -208,7 +272,6 @@ a:focus-visible, button:focus-visible {
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 6px;
   background: #000;
   text-align: center;
 }
@@ -226,7 +289,6 @@ a:focus-visible, button:focus-visible {
 .dash {
   display: flex; align-items: center; gap: 10px;
   margin-top: 10px; padding: 6px 14px;
-  border-radius: 8px;
   background: linear-gradient(#EEF0FA, #9CA0BD 55%, #D2D5EA);
   font: 700 16px/1.2 "Silkscreen", "Courier New", monospace;
   color: var(--ink);
@@ -237,16 +299,18 @@ a:focus-visible, button:focus-visible {
 .dash i:nth-child(3) { background: var(--emerald); }
 .dash small { margin-left: auto; font: 400 14px/1.2 "Pixelify Sans", Verdana, sans-serif; }
 
-.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.pills { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .pill, .btn {
   display: inline-block;
-  padding: 7px 14px;
+  margin: 3px;
+  padding: 8px 14px;
   color: var(--ink);
   background: var(--hotpink);
-  border: 3px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
   text-decoration: none;
   font: 700 15px/1.2 "Silkscreen", "Courier New", monospace;
+  /* box-shadow draws the border and leaves the corner pixel empty */
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink);
+  filter: drop-shadow(4px 4px 0 var(--ink));
 }
 .btn { background: var(--mustard); }
 .pill:hover, .pill:focus-visible, .btn:hover, .btn:focus-visible { background: var(--cream); color: var(--ink); }
@@ -267,9 +331,10 @@ a:focus-visible, button:focus-visible {
 .now img { display: block; width: 100%; border: 4px solid var(--raspberry); margin: 10px 0; }
 
 /* ---------- tags ---------- */
-.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips li {
-  padding: 4px 10px; border: 3px solid var(--ink);
+  margin: 2px; padding: 4px 10px;
+  box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink);
   font: 700 13px/1.3 "Silkscreen", "Courier New", monospace;
   background: var(--mustard); color: var(--ink);
 }
@@ -331,15 +396,61 @@ footer p { margin: 0; }
 }
 @media (max-width: 640px) {
   .page { padding: 14px; }
-  .banner { padding: 14px 14px 0; min-height: 190px; }
+  .banner { padding: 26px 16px 0; }
+  .spark { transform: scale(.7); }
   .cutout-1 { width: 110px; }
   .cutout-3 { width: 100px; }
   .nav a { padding: 9px 12px; font-size: 15px; }
   .dash small { display: none; }
-  .logo .first b { text-shadow:
-    2px 2px 0 var(--orchid), 4px 4px 0 var(--ink),
-    2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   .stills img { transition: none; }
+  .spark { animation: none; }
 }
+
+
+/* ---------- avatars: Zane cutouts that wobble when hovered ---------- */
+.avatar {
+  display: block;
+  height: auto;
+  max-width: none;
+  transform-origin: 50% 100%;           /* pivot at the feet */
+  -webkit-user-drag: none;
+  user-select: none;
+  /* white sticker outline + hard pixel shadow, same language as the rest of the site */
+  filter:
+    drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+    drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    drop-shadow(4px 5px 0 rgba(18, 11, 36, .55));
+}
+.avatar:hover, .avatar.is-wobbling { animation: wobble 1.6s steps(1, end) infinite; }
+@keyframes wobble {          /* two still poses, tilt left then tilt right */
+  0%   { transform: rotate(-5deg); }
+  50%  { transform: rotate(5deg); }
+}
+
+/* the banner one stands on the nav bar */
+.avatar-green { flex: none; width: 150px; margin: 0 14px 0 0; align-self: flex-end; position: relative; z-index: 2; }
+
+/* the other two stand on top of a panel and overlap the panel above it */
+.spot { position: relative; }
+.spot .avatar { position: absolute; z-index: 3; }
+.avatar-stripes { width: 160px; right: 26px; bottom: calc(100% - 6px); }
+.avatar-dress   { width: 118px; right: 14px; bottom: calc(100% - 6px); }
+
+/* the three buttons in the Say hi panel no longer sit under a placeholder */
+#contact .contact { margin-top: 0; }
+
+@media (max-width: 640px) {
+  .avatar-green { width: 104px; margin-right: 6px; }
+  .avatar-stripes { width: 130px; right: 14px; }
+  .avatar-dress { width: 100px; right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar:hover, .avatar.is-wobbling { animation: none; transform: rotate(-3deg); }
+}
+
+/* keep text clear of the avatars that stand on the panel edges */
+.dash small { margin-left: 8px; }
+.p-orchid .panel-body { padding-right: 112px; }
+@media (max-width: 640px) { .p-orchid .panel-body { padding-right: 96px; } }

@@ -14,23 +14,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <div class="shell-wrap">
   <div class="shell">
     <header class="banner">
       <div class="banner-text">
         <h1 class="logo" aria-label="Zane Camacho">
           <span class="first" aria-hidden="true"><b>Z</b><b>A</b><b>N</b><b>E</b></span>
           <span class="last" aria-hidden="true">CAMACHO</span>
+          <i class="spark k-cream sp1" aria-hidden="true"></i>
+          <i class="spark k-pink sp5" aria-hidden="true"></i>
+          <i class="spark k-mustard sp2" aria-hidden="true"></i>
+          <i class="spark k-cream sp3" aria-hidden="true"></i>
+          <i class="spark k-pink sp6" aria-hidden="true"></i>
+          <i class="spark k-mustard sp4" aria-hidden="true"></i>
         </h1>
         <p class="tagline">San Diego performer</p>
         <a class="burst" href="https://www.sdmt.org/shows/rock-of-ages/">See Zane in Rock of Ages</a>
       </div>
-      <!-- Upload a transparent PNG named images/zane-1.png and it replaces the placeholder automatically. -->
-      <img class="cutout cutout-1" src="images/zane-1.png" alt="Zane Camacho" onerror="this.onerror=null;this.src='images/placeholder-cutout.svg';this.alt=''">
+      <img class="avatar avatar-green" src="images/avatar-green.png" alt="Zane in a bright green plaid jacket, striking a pose" width="353" height="520">
     </header>
 
     <nav class="nav" aria-label="Main">
@@ -44,15 +50,13 @@
       <div class="cols">
         <main id="main" class="stack">
           <section class="panel p-mustard" aria-labelledby="reel-h">
-            <h2 id="reel-h">Watch the reel</h2>
+            <h2 id="reel-h">Musical theatre reel</h2>
             <div class="panel-body">
               <div class="tv">
-                <!-- To make the reel play: replace YOUR_VIDEO_ID below with your YouTube video ID
-                     (the part after v= in the link). For Vimeo, use data-vimeo-id="123456789" instead. -->
-                <div class="screen reel-player" id="reel-player" data-youtube-id="YOUR_VIDEO_ID" data-autoplay="true">
+                <div class="screen reel-player" id="reel-player" data-youtube-id="ssAk--BP4AM" data-autoplay="true">
                   <div class="placeholder"><span>reel loads here</span></div>
                 </div>
-                <div class="dash"><i></i><i></i><i></i> Zane TV <small>starts muted; use the player to turn sound on</small></div>
+                <div class="dash"><i></i><i></i><i></i> Zane TV <small>tap the video for sound</small></div>
               </div>
               <div class="pills">
                 <a class="pill" href="actor-stuff.html#reels">more reels</a>
@@ -62,6 +66,8 @@
             </div>
           </section>
 
+          <div class="spot">
+          <img class="avatar avatar-stripes" src="images/avatar-stripes.png" alt="Zane in a striped suit and bowler hat, arms flung wide" width="486" height="520">
           <section class="panel p-purple" aria-labelledby="about-h">
             <h2 id="about-h">About Zane</h2>
             <div class="panel-body about">
@@ -69,6 +75,7 @@
               <p>Zane (he/him) is a San Diego based <a href="actor-stuff.html">performer</a>. BA in Theatre from University of California, San Diego. Big on improv, musical theatre, and immersive experiences.</p>
             </div>
           </section>
+          </div>
         </main>
 
         <aside class="stack" aria-label="Upcoming, tags, and contact">
@@ -95,20 +102,22 @@
             </div>
           </section>
 
+          <div class="spot">
+          <img class="avatar avatar-dress" src="images/avatar-dress.png" alt="Zane in a pale gown and pointed hat, holding a bouquet" width="381" height="520">
           <section class="panel p-emerald" id="contact" aria-labelledby="contact-h">
             <h2 id="contact-h">Say hi</h2>
             <div class="panel-body">
-              <!-- Upload a transparent PNG named images/zane-2.png and it replaces the placeholder automatically. -->
-              <img class="cutout cutout-2" src="images/zane-2.png" alt="Zane Camacho" onerror="this.onerror=null;this.src='images/placeholder-cutout.svg';this.alt=''">
               <div class="contact">
                 <a class="btn" href="mailto:contactzanec@gmail.com">Email me</a>
                 <a class="btn" href="https://www.linkedin.com/in/zane-camacho-riddle-a88845189">LinkedIn</a>
               </div>
             </div>
           </section>
+          </div>
         </aside>
       </div>
     </div>
+  </div>
   </div>
 
   <footer>
@@ -116,6 +125,6 @@
     <p class="badge">best viewed with: any browser, any year</p>
     <p>Built by hand in plain HTML. &copy; Zane Camacho</p>
   </footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
