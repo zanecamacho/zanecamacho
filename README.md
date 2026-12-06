@@ -1,10 +1,6 @@
-# zanecamacho.com
-
-Hand-built static site, hosted on GitHub Pages.
-
-- `index.html` and `actor-stuff.html` are the pages
-- `style.css` holds all styling (colors are at the top)
-- `script.js` powers the reel players, date, and counter
-- `images/` holds your photos. Upload transparent PNGs named `zane-1.png`, `zane-2.png`, `zane-3.png` and they replace the placeholders automatically
-- When you are ready to switch the domain, add a file named `CNAME` containing `zanecamacho.com`
-- To make the home page reel play: set `data-youtube-id` in `index.html`
+# zanecamacho.com v3 (dark 1999 personal-site riff)
+Plain HTML/CSS/JS. Upload everything in this folder (including the images folder and .nojekyll) to your GitHub repo.
+- Reel IDs: index.html and actor-stuff.html (data-youtube-id).
+- Univer.se-hosted photos and the GIF will vanish when it shuts down: download them into images/ and change the src/href.
+- Avatars are paused; the files are still in images/.
+- No CNAME is included. Add one only when you are ready to move the domain.
