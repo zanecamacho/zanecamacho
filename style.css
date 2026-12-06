@@ -358,3 +358,15 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 /* v3.59 bigger avatars */
 .avs .av,.side.l .avs .av{height:142px}
 @media (max-width:900px){.avs .av,.side.l .avs .av{height:88px}}
+
+
+/* v3.60 seeking-representation row: avatars flank the text, sparkles twinkle; scales down as one unit on small screens */
+.seekbox{container-type:inline-size;margin:2px 0 10px}
+.seekrow{--k:min(1px,calc(100cqw / 736));display:flex;align-items:flex-end;justify-content:center;gap:calc(14*var(--k))}
+.avpair{display:flex;align-items:flex-end;gap:calc(8*var(--k));flex:none}
+.avpair .av{height:calc(70*var(--k));width:auto}
+.seekwrap{position:relative;flex:0 0 calc(416*var(--k));min-width:0}
+.seektext{display:block;width:100%;height:auto;image-rendering:pixelated}
+.sp{position:absolute;height:auto;image-rendering:pixelated;pointer-events:none;animation:twinkle 2s steps(6,end) infinite}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}30%{opacity:.2;transform:scale(.5)}55%{opacity:1;transform:scale(1.25)}75%{opacity:.6;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){.sp{animation:none}}
