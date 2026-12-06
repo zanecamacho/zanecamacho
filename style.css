@@ -268,3 +268,12 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 .hero-face:hover,.hero-face.is-spinning{animation:faceSpin .9s steps(12,end) 1}
 @keyframes faceSpin{from{transform:rotate(-15deg)}to{transform:rotate(345deg)}}
 @media (prefers-reduced-motion:reduce){.hero-face:hover,.hero-face.is-spinning{animation:none}}
+
+/* v3.21: social links */
+.btn .bico{display:inline-block;vertical-align:-4px;width:18px;height:18px;margin-right:6px}
+
+/* v3.22: equal breathing room above, between and below the avatars */
+.side{padding-bottom:0}
+.side .top{min-height:270px}
+.avs{padding-top:0;gap:0;justify-content:space-evenly}
+@media (max-width:900px){.side{padding-bottom:12px}.side .top{min-height:0}.avs{gap:10px}}
