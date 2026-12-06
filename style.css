@@ -189,3 +189,26 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 .rec{display:flex;align-items:center;gap:6px}
 .rec::before{content:"";width:8px;height:8px;background:#ff2d55;box-shadow:0 0 0 2px #000;animation:blink 1.6s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
+
+/* ===== resume page ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rhead{margin:0 0 12px;font-size:16px}
+.rtable{width:100%;border-collapse:collapse;font-size:15px}
+.rtable th,.rtable td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:2px solid #1c1230;font-weight:400}
+.rtable tbody th{color:var(--mustard);width:30%}
+.rtable td:nth-child(2){color:var(--cream);width:28%}
+.rtable td{color:var(--muted)} .rtable small{display:block;color:#8d7fb0;font-size:12.5px}
+.rtable tr:hover{background:#160c24}
+.rlist{margin:0;padding-left:18px}
+@media (max-width:640px){
+  .rtable,.rtable tbody,.rtable tr,.rtable th,.rtable td{display:block;width:100%!important}
+  .rtable tr{padding:6px 0;border-bottom:2px solid #1c1230}
+  .rtable th,.rtable td{border:0;padding:1px 4px}
+}
+
+/* v3.5: clean video and photos, plain window titles */
+.screen::after,.still .ph::after{display:none}
+.win>h2{text-transform:none}
+
+.win>h2{text-transform:lowercase}
+.tag:nth-child(4n+1){background:var(--navy)}
