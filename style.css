@@ -346,3 +346,11 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 @media (max-width:380px){.golist a{font-size:11px;gap:4px}.golist a img{width:14px}}
 
 .seek{margin-top:14px}.seek img{display:block;image-rendering:pixelated;max-width:100%;height:auto}
+
+/* v3.56 astrology icons under "about zane" */
+.leftcol{min-width:0}
+.big3{list-style:none;margin:14px 0 0;padding:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.big3 li{flex:1;min-width:0;text-align:center}
+.big3 img{display:block;width:84px;max-width:100%;height:auto;margin:0 auto 5px;image-rendering:pixelated}
+.big3 span{display:block;font:700 10px "Silkscreen","Pixelify Sans",monospace;color:var(--cream);text-transform:lowercase;letter-spacing:.3px}
+@media (max-width:380px){.big3 img{width:60px}.big3 span{font-size:9px}}
