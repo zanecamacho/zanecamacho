@@ -277,3 +277,70 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 .side .top{min-height:270px}
 .avs{padding-top:0;gap:0;justify-content:space-evenly}
 @media (max-width:900px){.side{padding-bottom:12px}.side .top{min-height:0}.avs{gap:10px}}
+
+/* v3.25: casting stats box */
+.stats{margin:0;display:flex;flex-direction:column;gap:6px}
+.stats>div{background:var(--purple);box-shadow:2px 2px 0 #000;padding:5px 8px;display:flex;flex-direction:column;gap:1px}
+.stats>div:nth-child(even){background:var(--teal)}
+.stats>div:nth-child(3n){background:var(--navy)}
+.stats dt{font:700 10px "Silkscreen",monospace;color:var(--mustard);text-transform:uppercase;letter-spacing:1px}
+.stats dd{margin:0;font-size:16px;color:var(--cream)}
+
+/* v3.26: sidebars share the taller (casting stats) height so avatars still line up */
+.side .top{min-height:335px}
+@media (max-width:900px){.side .top{min-height:0}}
+
+/* v3.27: smaller casting stat boxes */
+.stats{gap:5px}
+.stats>div{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:8px;padding:3px 8px}
+.stats dt{font-size:9px}
+.stats dd{font-size:14px}
+.side .top{min-height:270px}
+@media (max-width:900px){.side .top{min-height:0}}
+
+/* ===== v3.28: one sidebar (left), hamburger menu on small screens ===== */
+.body{grid-template-columns:150px minmax(0,1fr)}
+.side .top{min-height:0}
+.avs{padding-top:14px}
+.avs .av,.side.l .avs .av{height:118px;max-width:100%;object-fit:contain}
+.avs .av:nth-child(odd){align-self:flex-start;margin-left:2px}
+.avs .av:nth-child(even){align-self:flex-end;margin-right:2px}
+.menu-btn{display:none;align-items:center;gap:8px;font:700 12px "Silkscreen",monospace;color:var(--ink);background:var(--chrome);border:0;cursor:pointer;
+  padding:6px 12px 6px 10px;text-transform:lowercase;box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo)}
+.menu-btn[aria-expanded="true"]{background:#cfc7ee;box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi)}
+.menu-btn .bars{width:16px;height:12px;background:linear-gradient(var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 7px,transparent 7px 10px,var(--ink) 10px 12px)}
+@media (max-width:900px){
+  .body{grid-template-columns:1fr}
+  .menu-btn{display:inline-flex}
+  .toolbar{display:flex}
+  .side.l{border:0;border-bottom:2px solid var(--orchid);order:-1;display:flex;flex-direction:column;padding:10px 14px}
+  .js .side.l{display:none}
+  .js .side.l.open{display:flex}
+  .main{order:0}
+  .side.l .top{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 28px}
+  .avs{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px;padding-top:12px}
+  .avs .av,.side.l .avs .av{height:68px;align-self:auto;margin:0}
+}
+@media (max-width:560px){.addr{display:none}.toolbar{padding:6px 4px}}
+
+/* v3.30 phone: address bar fills the toolbar beside the menu button */
+@media (max-width:560px){
+  .toolbar{flex-wrap:nowrap}
+  .addr{display:flex;min-width:0;flex:1;font-size:0;gap:0}
+  .addr span{font-size:11px;min-width:0}
+  .menu-btn{flex:none}
+}
+
+/* v3.32 phone: avatars spread evenly, equal gap to both sides */
+@media (max-width:900px){
+  .avs{flex-direction:row;flex-wrap:nowrap;justify-content:space-evenly;align-items:flex-end;gap:0;padding:12px 0 4px}
+  .avs .av,.side.l .avs .av{align-self:flex-end;margin:0;min-width:0}
+}
+
+/* v3.33 phone: all four page links on a single line */
+@media (max-width:900px){
+  .golist{flex-wrap:nowrap;justify-content:space-between;gap:0}
+  .golist a{gap:5px;padding:3px 2px;font-size:13px;white-space:nowrap}
+  .golist a img{width:17px}
+}
+@media (max-width:380px){.golist a{font-size:11px;gap:4px}.golist a img{width:14px}}

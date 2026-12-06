@@ -52,3 +52,14 @@
   }, { passive: true });
   face.addEventListener("animationend", function () { face.classList.remove("is-spinning"); });
 })();
+
+// Menu button: on small screens the sidebar links live behind it.
+(function () {
+  var btn = document.getElementById("menu-btn");
+  var side = document.getElementById("sidebar");
+  if (!btn || !side) return;
+  btn.addEventListener("click", function () {
+    var open = side.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
