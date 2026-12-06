@@ -15,7 +15,7 @@
         "?playsinline=1" + (auto ? "&autoplay=1&muted=1&loop=1" : "");
     } else if (yt && yt !== "YOUR_VIDEO_ID") {
       src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(yt) +
-        "?playsinline=1&rel=0" +
+        "?playsinline=1&rel=0&enablejsapi=1" +
         (auto ? "&autoplay=1&mute=1&loop=1&playlist=" + encodeURIComponent(yt) : "");
     }
     if (!src) return; // no ID yet: keep the placeholder
@@ -26,7 +26,31 @@
     f.allowFullscreen = true;
     box.innerHTML = "";
     box.appendChild(f);
+    if (yt && auto && box.id === "reel-player") wireSound(f);
   });
+
+  // Mute / unmute button for the home reel (uses YouTube's postMessage API, so no fullscreen needed).
+  function wireSound(frame) {
+    var btn = document.getElementById("sound-btn");
+    if (!btn) return;
+    var img = btn.querySelector("img");
+    var muted = true;
+    function send(func, args) {
+      try { frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*"); } catch (e) {}
+    }
+    function paint() {
+      img.src = muted ? "images/icon-sound-off.png" : "images/icon-sound-on.png";
+      btn.setAttribute("aria-pressed", muted ? "false" : "true");
+      btn.setAttribute("aria-label", muted ? "Turn reel sound on" : "Turn reel sound off");
+    }
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      muted = !muted;
+      if (muted) { send("mute"); }
+      else { send("unMute"); send("setVolume", [100]); send("playVideo"); }
+      paint();
+    });
+  }
 })();
 
 // Avatars wobble on hover. Touch screens have no hover, so a tap starts it for a few seconds.

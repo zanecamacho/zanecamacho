@@ -370,3 +370,38 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 .sp{position:absolute;height:auto;image-rendering:pixelated;pointer-events:none;animation:twinkle 2s steps(6,end) infinite}
 @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}30%{opacity:.2;transform:scale(.5)}55%{opacity:1;transform:scale(1.25)}75%{opacity:.6;transform:scale(.85)}}
 @media (prefers-reduced-motion:reduce){.sp{animation:none}}
+
+/* v3.64 reel sound toggle: small speaker button in the TV's bottom bezel */
+.tv.has-sound{padding-bottom:46px}
+.tvsound{position:absolute;right:18px;bottom:9px;width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;
+  background:var(--chrome);box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo),0 0 0 2px #000}
+.tvsound:hover{background:#d8d1f2}
+.tvsound:active{box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi),0 0 0 2px #000}
+.tvsound img{width:24px;height:24px;image-rendering:pixelated;display:block}
+.tvsound[hidden]{display:none}
+@media (max-width:560px){.tv.has-sound{padding-bottom:42px}.tvsound{right:12px;bottom:7px}}
+
+/* v3.65 TV bezel bar: label, more-reels, speaker grill, sound button */
+.tvbar{position:absolute;left:16px;right:18px;bottom:7px;height:34px;display:flex;align-items:center;gap:12px}
+.tvlogo{font:700 12px "Silkscreen","Pixelify Sans",monospace;color:#f3a51a;text-transform:lowercase;letter-spacing:.5px;text-shadow:2px 2px 0 #4c1845;white-space:nowrap}
+.tvbar .tvmore{padding:5px 10px;font-size:11px;white-space:nowrap}
+.grill{flex:1 1 0;min-width:24px;max-width:120px;height:26px;margin-left:auto;
+  background:repeating-linear-gradient(90deg,#2a2342 0 3px,transparent 3px 7px),repeating-linear-gradient(0deg,#2a2342 0 3px,transparent 3px 7px),#0a0710}
+.tvbar .tvsound{position:static;flex:none}
+.btnrow.lower{margin-top:16px;gap:6px}
+@media (max-width:560px){.tvbar{left:10px;right:12px;gap:8px}.tvlogo{font-size:10px}.tvbar .tvmore{padding:4px 7px;font-size:10px}.grill{max-width:60px}}
+
+/* v3.66 TV bar: more-reels knob-style button left, "zane tv" centered, grill + sound right */
+.tvbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.tvbar .tvlogo{justify-self:center}
+.tvbtn{justify-self:start;display:inline-block;text-decoration:none;color:#f6e8cc;background:#3b3262;font:700 11px "Silkscreen","Pixelify Sans",monospace;text-transform:lowercase;letter-spacing:.4px;padding:7px 10px 6px;white-space:nowrap;
+  box-shadow:inset 2px 2px 0 #5d519a,inset -2px -2px 0 #1b1630,0 0 0 2px #0a0710}
+.tvbtn:hover{background:#4a3f7a;color:#fff}
+.tvbtn:active{box-shadow:inset 2px 2px 0 #1b1630,inset -2px -2px 0 #5d519a,0 0 0 2px #0a0710;padding:8px 10px 5px}
+.tvright{justify-self:end;display:flex;align-items:center;gap:12px;min-width:0}
+.tvright .grill{flex:none;width:84px;margin:0}
+@media (max-width:560px){.tvbtn{font-size:9px;padding:6px 7px 5px}.tvright{gap:8px}.tvright .grill{width:44px}.tvbar{gap:6px}}
+
+/* v3.67 sound button matches the grill height (26px) */
+.tvbar .tvsound{width:30px;height:26px}
+.tvbar .tvsound img{width:24px;height:24px}
