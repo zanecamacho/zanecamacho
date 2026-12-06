@@ -367,9 +367,9 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 .avpair .av{height:calc(70*var(--k));width:auto}
 .seekwrap{position:relative;flex:0 0 calc(416*var(--k));min-width:0}
 .seektext{display:block;width:100%;height:auto;image-rendering:pixelated}
-.sp{position:absolute;height:auto;image-rendering:pixelated;pointer-events:none;animation:twinkle 2s steps(6,end) infinite}
+.twk{position:absolute;height:auto;image-rendering:pixelated;pointer-events:none;animation:twinkle 2s steps(6,end) infinite}
 @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}30%{opacity:.2;transform:scale(.5)}55%{opacity:1;transform:scale(1.25)}75%{opacity:.6;transform:scale(.85)}}
-@media (prefers-reduced-motion:reduce){.sp{animation:none}}
+@media (prefers-reduced-motion:reduce){.twk{animation:none}}
 
 /* v3.64 reel sound toggle: small speaker button in the TV's bottom bezel */
 .tv.has-sound{padding-bottom:46px}
@@ -405,3 +405,13 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 /* v3.67 sound button matches the grill height (26px) */
 .tvbar .tvsound{width:30px;height:26px}
 .tvbar .tvsound img{width:24px;height:24px}
+
+/* v3.68 window buttons: pushed right (spacer was being hijacked by the sparkle class), red / yellow / green in theme colors */
+.winbtns{margin-left:auto}
+.winbtns i{width:18px;height:16px}
+.winbtns i:nth-child(1){background:#c50043;box-shadow:inset 2px 2px 0 #f2608f,inset -2px -2px 0 #801c1d,0 0 0 1px #0a0710}
+.winbtns i:nth-child(2){background:#f3a51a;box-shadow:inset 2px 2px 0 #ffd36b,inset -2px -2px 0 #a56a08,0 0 0 1px #0a0710}
+.winbtns i:nth-child(3){background:#055a39;box-shadow:inset 2px 2px 0 #2f9a6c,inset -2px -2px 0 #022f1d,0 0 0 1px #0a0710}
+.winbtns i:nth-child(1)::after{background:#f6e8cc;left:5px;right:5px;bottom:4px}
+.winbtns i:nth-child(2)::after{border-color:#1b0f24;inset:4px 5px}
+.winbtns i:nth-child(3)::after{color:#f6e8cc;inset:-1px 0 0 0;line-height:16px}
