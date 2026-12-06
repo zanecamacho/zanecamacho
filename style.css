@@ -180,3 +180,12 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
   .crawl-run[aria-hidden]{display:none} .crawl-run{white-space:normal;flex-wrap:wrap}
 }
 @media (max-width:560px){.toolbar{display:none}}
+
+/* ===== CCTV monitor tweaks (v3.2) ===== */
+.tv{grid-template-columns:minmax(0,1fr)}
+.screen::after{background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 75%,rgba(0,0,0,.18) 100%)}
+.cam{position:absolute;left:18px;top:16px;z-index:3;pointer-events:none;display:flex;gap:12px;align-items:center;
+  font:700 12px "Silkscreen",monospace;color:#fff;letter-spacing:1px;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.rec{display:flex;align-items:center;gap:6px}
+.rec::before{content:"";width:8px;height:8px;background:#ff2d55;box-shadow:0 0 0 2px #000;animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
