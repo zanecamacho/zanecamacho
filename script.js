@@ -67,14 +67,15 @@
 
 // The face in the title spins once when hovered. On touch screens a tap does it.
 (function () {
-  var face = document.querySelector(".hero-face");
-  if (!face) return;
-  face.addEventListener("touchstart", function () {
-    face.classList.remove("is-spinning");
-    void face.offsetWidth;
-    face.classList.add("is-spinning");
-  }, { passive: true });
-  face.addEventListener("animationend", function () { face.classList.remove("is-spinning"); });
+  var faces = document.querySelectorAll(".hero-face, .seekface");
+  Array.prototype.forEach.call(faces, function (face) {
+    face.addEventListener("touchstart", function () {
+      face.classList.remove("is-spinning");
+      void face.offsetWidth;
+      face.classList.add("is-spinning");
+    }, { passive: true });
+    face.addEventListener("animationend", function (e) { if (e.animationName === "faceSpin") face.classList.remove("is-spinning"); });
+  });
 })();
 
 // Menu button: on small screens the sidebar links live behind it.

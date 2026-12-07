@@ -476,3 +476,35 @@ body,.win-body,.win-body p,.crawl,.crawl *,.side a,.addr,.tvbtn,.tvlogo,.btn,.st
 .tvbar .tvsound .thumb{height:21px}
 .tvbar .grill,.tvbar>.tvleft .grill,.tvright .grill{height:25px}
 @media (max-width:560px){.tvbar .tvsound,.tvbar .grill,.tvright .grill{height:21px;line-height:21px}.tvbar .tvsound::before,.tvbar .tvsound::after{line-height:21px}.tvbar .tvsound .thumb{height:17px}.tvbar .tvsound .thumb img{width:14px;height:14px}}
+
+/* v3.76 title: ZANE [face] CAMACHO (the O is back, face sits in the gap and overlaps a little) */
+.hero-face{left:32.82%;top:4.545%;width:8.10%}
+
+/* v3.76 body font: Lucida Console */
+body,.win-body,.win-body p,.crawl,.crawl *,.side a,.addr,.tvbtn,.tvlogo,.btn,.status,.lbl{font-family:"Lucida Console","Lucida Sans Typewriter",Monaco,"DejaVu Sans Mono",monospace}
+.side a{letter-spacing:0}
+
+/* v3.77 bigger head (25% larger), wider gap in the title to fit it */
+.hero-wrap{margin-top:1%}
+.hero-face{left:32.24%;top:-6.42%;width:9.836%}
+
+/* v3.78 face leads the "seeking representation!" line, centered under the title */
+.seekrow{align-items:center;gap:calc(10*var(--k))}
+.seekface{display:block;flex:none;height:calc(58*var(--k));width:auto;transform:rotate(-15deg);image-rendering:auto;cursor:pointer}
+
+/* v3.79 title face removed; the face before "seeking" is the same size the title face was */
+.hero-wrap{margin-top:0}
+.seekface{height:13.57cqw;max-height:104px}
+
+/* v3.80 head rocks left and right all the time, rolls once on hover; tighter spacing around the seeking row */
+@keyframes seekWobble{0%,100%{transform:rotate(-23deg)}50%{transform:rotate(-7deg)}}
+.seekface{animation:seekWobble 2.4s ease-in-out infinite;margin-block:calc(-12*var(--k))}
+.seekface:hover,.seekface.is-spinning{animation:faceSpin .9s steps(12,end) 1}
+@media (prefers-reduced-motion:reduce){.seekface,.seekface:hover,.seekface.is-spinning{animation:none}}
+.seekbox{margin:-4px 0 0}
+
+/* v3.81 head a little smaller (about 20%) */
+.seekface{height:10.9cqw;max-height:84px}
+
+/* v3.82 head + seeking row centered between the title and the press bar */
+@media (min-width:561px){.seekbox{margin:-9px 0 5px}}
