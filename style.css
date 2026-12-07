@@ -508,3 +508,16 @@ body,.win-body,.win-body p,.crawl,.crawl *,.side a,.addr,.tvbtn,.tvlogo,.btn,.st
 
 /* v3.82 head + seeking row centered between the title and the press bar */
 @media (min-width:561px){.seekbox{margin:-9px 0 5px}}
+
+/* v3.83 avatars back in the sidebar, staggered left / right */
+.side .stag{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.side .stag .av{height:104px;width:auto;max-width:100%;object-fit:contain}
+.side .stag .av:nth-child(odd){align-self:flex-start;margin-left:4px}
+.side .stag .av:nth-child(even){align-self:flex-end;margin-right:4px}
+
+/* v3.84 phones/tablets: sidebar avatars are smaller and sit in one row */
+@media (max-width:900px){
+  .side .stag{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:4px;margin-top:12px}
+  .side .stag .av,.side .stag .av:nth-child(odd),.side .stag .av:nth-child(even){height:64px;align-self:flex-end;margin:0;min-width:0;max-width:none;flex:0 1 auto}
+}
+@media (max-width:420px){.side .stag .av,.side .stag .av:nth-child(odd),.side .stag .av:nth-child(even){height:54px}}
