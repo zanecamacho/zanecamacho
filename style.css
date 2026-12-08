@@ -668,26 +668,24 @@ html{scroll-behavior:smooth}
 .monitor-led{width:max(3px,.75cqw);box-shadow:0 0 0 1px rgba(5,90,57,.6),0 0 4px 1px rgba(61,255,138,.75),0 0 9px 3px rgba(5,90,57,.55)}
 @keyframes ledBlink{0%{background:#3dff8a;box-shadow:0 0 0 1px rgba(5,90,57,.6),0 0 4px 1px rgba(61,255,138,.75),0 0 9px 3px rgba(5,90,57,.55)}50%{background:#0b4d2d;box-shadow:0 0 0 1px rgba(5,90,57,.6)}}
 
-/* v4.03 vertical volume slider to the right of the monitor (replaces "sound turns on at first tap") */
-.monitor-vol{position:absolute;left:85%;top:9.31%;width:7%;height:54.28%;display:flex;flex-direction:column;align-items:center;gap:2%;z-index:3}
+/* v4.06 volume control styled like the classic Windows XP volume panel: title, slim groove, green-edged handle, Mute checkbox. Half the height of the old slider. */
+.monitor-vol{position:absolute;left:82%;top:9.31%;width:max(58px,11.6cqw);height:max(92px,20cqw);display:flex;flex-direction:column;align-items:stretch;z-index:3;
+  background:#ece9d8;color:#000;font:max(9px,1.5cqw)/1.2 Tahoma,Verdana,"DejaVu Sans",sans-serif;padding:max(4px,.8cqw) 0 max(4px,.9cqw);
+  box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #aca899,0 0 0 2px #0a0710}
 .monitor-vol[hidden]{display:none}
-.vol-ico{display:block;width:max(18px,3.1cqw);height:auto;image-rendering:pixelated;flex:none}
-.vol-slot{position:relative;flex:1 1 0;min-height:0;width:100%;container-type:size}
-.vol-range{--v:0%;position:absolute;left:50%;top:50%;width:100cqh;height:max(26px,4cqw);margin:0;transform:translate(-50%,-50%) rotate(-90deg);-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;touch-action:none}
-.vol-range:focus-visible{outline:2px solid #F3A51A;outline-offset:4px}
-.vol-range::-webkit-slider-runnable-track{height:max(9px,1.3cqw);background:linear-gradient(90deg,#055A39 0 var(--v),#0a0710 var(--v) 100%);border:2px solid #0a0710;box-shadow:inset 0 0 0 1px #4C4281,0 0 0 1px #4C4281}
-.vol-range::-moz-range-track{height:max(9px,1.3cqw);background:#0a0710;border:2px solid #0a0710;box-shadow:inset 0 0 0 1px #4C4281,0 0 0 1px #4C4281}
-.vol-range::-moz-range-progress{height:max(9px,1.3cqw);background:#055A39}
-.vol-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:max(11px,1.6cqw);height:max(24px,3.4cqw);margin-top:calc((max(9px,1.3cqw) - max(24px,3.4cqw)) / 2 - 2px);background:#c8c0ee;border:0;border-radius:0;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #6d6498,0 0 0 2px #0a0710}
-.vol-range::-moz-range-thumb{width:max(11px,1.6cqw);height:max(24px,3.4cqw);background:#c8c0ee;border:0;border-radius:0;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #6d6498,0 0 0 2px #0a0710}
-.vol-range:hover::-webkit-slider-thumb{background:#e4defa}
-.vol-range:hover::-moz-range-thumb{background:#e4defa}
-
-/* v4.04 slider polish: brighter fill, light chip behind the speaker icon, a little closer to the monitor */
-.monitor-vol{left:82%}
-.vol-ico{box-sizing:content-box;padding:3px;background:#c8c0ee;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #6d6498,0 0 0 2px #0a0710}
-.vol-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#14b06c 0 var(--v),#0a0710 var(--v) 100%)}
-.vol-range::-moz-range-progress{background:#14b06c}
-
-/* v4.05 volume icon is plain pixel art (no button chip) */
-.vol-ico{padding:0;background:none;box-shadow:none;width:max(18px,3.1cqw)}
+.xp-title{text-align:center;flex:none;letter-spacing:0}
+.vol-slot{position:relative;flex:1 1 0;min-height:0;width:100%;container-type:size;margin:max(3px,.6cqw) 0}
+.vol-range{position:absolute;left:50%;top:50%;width:100cqh;height:max(26px,4.8cqw);margin:0;transform:translate(-50%,-50%) rotate(-90deg);-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;touch-action:none}
+.vol-range:focus-visible{outline:1px dotted #000;outline-offset:2px}
+.vol-range::-webkit-slider-runnable-track{height:max(4px,.55cqw);background:#d6d3c6;border:1px solid;border-color:#8c8a7e #fff #fff #8c8a7e;border-radius:1px}
+.vol-range::-moz-range-track{height:max(4px,.55cqw);background:#d6d3c6;border:1px solid;border-color:#8c8a7e #fff #fff #8c8a7e;border-radius:1px}
+/* the handle is turned with the slider: top/bottom edges here are the left/right edges you see */
+.vol-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:max(14px,2.3cqw);height:max(26px,4.6cqw);margin-top:calc((max(4px,.55cqw) - max(26px,4.6cqw)) / 2 - 1px);border:1px solid #7b8aa0;border-radius:3px;
+  background:linear-gradient(180deg,#2fae3f 0,#1f8f31 max(3px,.5cqw),transparent max(3px,.5cqw) calc(100% - max(3px,.5cqw)),#1f8f31 calc(100% - max(3px,.5cqw)),#2fae3f 100%),linear-gradient(90deg,#c9c9cf,#fdfdfd)}
+.vol-range::-moz-range-thumb{width:max(14px,2.3cqw);height:max(26px,4.6cqw);box-sizing:border-box;border:1px solid #7b8aa0;border-radius:3px;
+  background:linear-gradient(180deg,#2fae3f 0,#1f8f31 max(3px,.5cqw),transparent max(3px,.5cqw) calc(100% - max(3px,.5cqw)),#1f8f31 calc(100% - max(3px,.5cqw)),#2fae3f 100%),linear-gradient(90deg,#c9c9cf,#fdfdfd)}
+.xp-mute{flex:none;display:flex;align-items:center;gap:max(4px,.8cqw);padding:0 max(4px,.9cqw);cursor:pointer;position:relative}
+.xp-mute input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.xp-box{flex:none;box-sizing:border-box;width:max(11px,1.8cqw);height:max(11px,1.8cqw);background:linear-gradient(135deg,#dcdcd7,#fff);border:1px solid #1c5180;border-radius:2px;position:relative}
+.xp-mute input:checked+.xp-box::after{content:"";position:absolute;left:28%;top:6%;width:30%;height:58%;border:solid #21a121;border-width:0 max(2px,.35cqw) max(2px,.35cqw) 0;transform:rotate(40deg)}
+.xp-mute input:focus-visible+.xp-box{outline:1px dotted #000;outline-offset:2px}

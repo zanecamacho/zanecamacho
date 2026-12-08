@@ -29,34 +29,27 @@
     if (yt && auto && box.id === "reel-player") wireSound(f);
   });
 
-  // Home reel: a vertical volume slider beside the monitor. Browsers keep a video silent until the visitor does something,
-  // so the reel autoplays muted (slider at 0). Moving the slider sets the volume and turns the sound on.
+  // Home reel: volume panel beside the monitor (slider + Mute checkbox). Browsers keep a video silent until the visitor
+  // does something, so the reel autoplays muted with the slider already at 50%. Unchecking Mute (or moving the slider)
+  // turns the sound on at that level.
   function wireSound(frame) {
     var wrap = document.getElementById("vol-wrap");
     var range = document.getElementById("vol");
-    var ico = document.getElementById("vol-ico");
-    if (!wrap || !range) return;
+    var mute = document.getElementById("vol-mute");
+    if (!wrap || !range || !mute) return;
     function send(func, args) {
       try { frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*"); } catch (e) {}
     }
-    var wasOn = false;
-    function paint() {
-      var v = parseInt(range.value, 10) || 0;
-      range.style.setProperty("--v", v + "%");
-      if (ico) ico.src = v > 0 ? "images/icon-vol-on.png" : "images/icon-vol-off.png";
-      range.setAttribute("aria-valuetext", v === 0 ? "muted" : v + " percent");
-    }
+    function level() { return parseInt(range.value, 10) || 0; }
     function apply() {
-      var v = parseInt(range.value, 10) || 0;
-      paint();
-      if (v === 0) { send("mute"); wasOn = false; return; }
-      send("setVolume", [v]);
-      if (!wasOn) { send("unMute"); send("playVideo"); wasOn = true; }
+      if (mute.checked || level() === 0) { send("mute"); return; }
+      send("setVolume", [level()]); send("unMute"); send("playVideo");
     }
-    range.addEventListener("input", apply);
-    range.addEventListener("change", apply);
+    range.addEventListener("input", function () { if (mute.checked && level() > 0) mute.checked = false; apply(); });
+    mute.addEventListener("change", apply);
+    function preset() { send("setVolume", [level()]); }
+    frame.addEventListener("load", function () { preset(); setTimeout(preset, 800); setTimeout(preset, 2200); });
     wrap.hidden = false;
-    paint();
   }
 })();
 
