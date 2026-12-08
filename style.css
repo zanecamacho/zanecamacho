@@ -607,3 +607,33 @@ html{scroll-behavior:smooth}
 /* v3.94 title ripple (drawn by script.js; the plain image stays underneath as the fallback) */
 .hero-wrap .hero-ripple{position:absolute;left:0;top:-9.0909%;width:100%;height:118.1818%;pointer-events:none}
 .hero-wrap .hero.rippled{visibility:hidden}
+
+/* v3.95 home: the big 3 sit in the contact box's empty right side; download buttons are larger and fill the about zane width */
+.contactbody{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.contactbody .ctxt{flex:1 1 360px;min-width:0}
+.contactbody .big3{margin:0;flex:0 1 330px;min-width:0;gap:10px}
+@media (max-width:980px){.contactbody .big3{flex:1 1 100%;margin-top:6px;justify-content:center;gap:28px}.contactbody .big3 li{flex:0 0 108px}}
+.btnrow.dl{display:flex;flex-wrap:nowrap;justify-content:stretch;gap:10px;margin:14px 0 0}
+.btnrow.dl .btn{flex:1 1 0;min-width:0;text-align:center;font-size:15px;padding:13px 8px;white-space:nowrap}
+@media (max-width:420px){.btnrow.dl{gap:6px}.btnrow.dl .btn{font-size:12px;padding:12px 4px}}
+
+/* v3.96 big 3 centered in the space between the end of the tiktok button and the right edge of the contact box */
+@media (min-width:981px){
+  .contactbody{flex-wrap:nowrap;justify-content:flex-start;gap:0}
+  .contactbody .ctxt{flex:0 0 auto}
+  .contactbody .big3{flex:1 1 0;justify-content:center;gap:28px;margin:0 -14px 0 0;padding:0 8px}
+  .contactbody .big3 li{flex:0 0 108px}
+}
+@media (max-width:560px){.contactbody .big3{gap:8px}.contactbody .big3 li{flex:1 1 0;min-width:0}}
+
+/* v3.97 phones: the big 3 sit under the contact box instead of inside it */
+.big3-out{display:none}
+@media (max-width:560px){
+  .contactbody .big3-in{display:none}
+  .big3-out{display:flex;margin:6px 0 0;padding:0 6px;gap:8px}
+  .big3-out li{flex:1 1 0;min-width:0}
+}
+
+/* v3.98 download buttons: face-to-face with the about zane box (left edge to right edge, shadow included) */
+.btnrow.dl{justify-content:center;margin-right:-3px;margin-left:0}
+@media (max-width:560px){.btnrow.dl{margin-right:-3px}}
