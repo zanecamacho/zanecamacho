@@ -88,3 +88,50 @@
     btn.setAttribute("aria-expanded", open ? "true" : "false");
   });
 })();
+
+// Email address is assembled here instead of being written in the page, so simple scrapers do not find it.
+(function () {
+  var parts = ["contactzanec", "@", "gmail", ".", "com"];
+  var addr = parts.join("");
+  var els = document.querySelectorAll("[data-mail]");
+  Array.prototype.forEach.call(els, function (el) {
+    el.setAttribute("href", "mailto:" + addr);
+    if (el.getAttribute("data-mail") === "text") el.textContent = addr;
+  });
+})();
+
+// Title ripple: a slow, slight wave travels along the pixel title, half an art pixel (2px) at a time.
+(function () {
+  var img = document.querySelector(".hero-wrap .hero");
+  if (!img || !window.HTMLCanvasElement) return;
+  var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (mq && mq.matches) return;
+  function start() {
+    var W = img.naturalWidth, H = img.naturalHeight;
+    if (!W || !H) return;
+    var PAD = 8, STEP = 4, AMP = 2, Q = 2, LAMBDA = 300, PERIOD = 3500;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H + PAD * 2;
+    c.className = "hero-ripple";
+    c.setAttribute("aria-hidden", "true");
+    var ctx = c.getContext("2d");
+    if (!ctx) return;
+    img.parentNode.insertBefore(c, img.nextSibling);
+    img.classList.add("rippled");
+    var last = 0;
+    function draw(t) {
+      if (t - last >= 80) {
+        last = t;
+        ctx.clearRect(0, 0, c.width, c.height);
+        var phase = (t % PERIOD) / PERIOD * Math.PI * 2;
+        for (var x = 0; x < W; x += STEP) {
+          var dy = Math.round(AMP * Math.sin(x / LAMBDA * Math.PI * 2 - phase) / Q) * Q;
+          ctx.drawImage(img, x, 0, STEP, H, x, PAD + dy, STEP, H);
+        }
+      }
+      window.requestAnimationFrame(draw);
+    }
+    window.requestAnimationFrame(draw);
+  }
+  if (img.complete) start(); else img.addEventListener("load", start);
+})();
