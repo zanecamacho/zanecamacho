@@ -521,3 +521,8 @@ body,.win-body,.win-body p,.crawl,.crawl *,.side a,.addr,.tvbtn,.tvlogo,.btn,.st
   .side .stag .av,.side .stag .av:nth-child(odd),.side .stag .av:nth-child(even){height:64px;align-self:flex-end;margin:0;min-width:0;max-width:none;flex:0 1 auto}
 }
 @media (max-width:420px){.side .stag .av,.side .stag .av:nth-child(odd),.side .stag .av:nth-child(even){height:54px}}
+
+/* v3.85 desktop: avatars spread evenly from the links down to the bottom of the sidebar (spacing differs per page) */
+@media (min-width:901px){
+  .side .stag{margin-top:0;height:100%;justify-content:space-evenly;gap:6px;padding:0}
+}
