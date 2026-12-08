@@ -29,27 +29,34 @@
     if (yt && auto && box.id === "reel-player") wireSound(f);
   });
 
-  // Mute / unmute button for the home reel (uses YouTube's postMessage API, so no fullscreen needed).
+  // Home reel: a vertical volume slider beside the monitor. Browsers keep a video silent until the visitor does something,
+  // so the reel autoplays muted (slider at 0). Moving the slider sets the volume and turns the sound on.
   function wireSound(frame) {
-    var btn = document.getElementById("sound-btn");
-    if (!btn) return;
-    var img = btn.querySelector("img");
-    var muted = true;
+    var wrap = document.getElementById("vol-wrap");
+    var range = document.getElementById("vol");
+    var ico = document.getElementById("vol-ico");
+    if (!wrap || !range) return;
     function send(func, args) {
       try { frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*"); } catch (e) {}
     }
+    var wasOn = false;
     function paint() {
-      img.src = muted ? "images/icon-sound-off.png" : "images/icon-sound-on.png";
-      btn.setAttribute("aria-pressed", muted ? "false" : "true");
-      btn.setAttribute("aria-label", muted ? "Turn reel sound on" : "Turn reel sound off");
+      var v = parseInt(range.value, 10) || 0;
+      range.style.setProperty("--v", v + "%");
+      if (ico) ico.src = v > 0 ? "images/icon-vol-on.png" : "images/icon-vol-off.png";
+      range.setAttribute("aria-valuetext", v === 0 ? "muted" : v + " percent");
     }
-    btn.hidden = false;
-    btn.addEventListener("click", function () {
-      muted = !muted;
-      if (muted) { send("mute"); }
-      else { send("unMute"); send("setVolume", [100]); send("playVideo"); }
+    function apply() {
+      var v = parseInt(range.value, 10) || 0;
       paint();
-    });
+      if (v === 0) { send("mute"); wasOn = false; return; }
+      send("setVolume", [v]);
+      if (!wasOn) { send("unMute"); send("playVideo"); wasOn = true; }
+    }
+    range.addEventListener("input", apply);
+    range.addEventListener("change", apply);
+    wrap.hidden = false;
+    paint();
   }
 })();
 

@@ -637,3 +637,57 @@ html{scroll-behavior:smooth}
 /* v3.98 download buttons: face-to-face with the about zane box (left edge to right edge, shadow included) */
 .btnrow.dl{justify-content:center;margin-right:-3px;margin-left:0}
 @media (max-width:560px){.btnrow.dl{margin-right:-3px}}
+
+/* v3.99 home: retro monitor replaces the TV. The reel plays on the monitor's screen; "more reels" is printed on the mouse. */
+.monitorwrap{position:relative;width:100%;max-width:760px;margin:6px 0 0}
+.monitor{position:relative;container-type:inline-size;width:100%}
+.monitor-img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
+.monitor .screen{position:absolute;left:17.26%;top:9.31%;width:53.3%;height:54.28%;aspect-ratio:auto;border-radius:3.5% / 4.5%;background:#000;overflow:hidden}
+.mouse-link{position:absolute;left:92.89%;top:92.07%;width:13.2%;height:14.76%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;text-align:center;
+  font:700 max(8px,2.7cqw)/1.1 "Silkscreen","Pixelify Sans",monospace;color:#23315A;text-transform:lowercase;text-decoration:none;letter-spacing:0;z-index:3}
+.mouse-link:hover,.mouse-link:focus-visible{color:#C50043;text-decoration:underline;text-underline-offset:2px;outline:0}
+.mouse-link:focus-visible{outline:2px solid #C50043;outline-offset:1px}
+.tvrow .monitorwrap{max-width:none}
+
+/* v4.00 "more reels" is warped onto the mouse's dome (curved lines, slight perspective) and flashes pink / orange */
+.mouse-link{display:block;font:inherit}
+.mouse-link svg{display:block;width:100%;height:100%;overflow:visible;transform:perspective(520px) rotateY(-14deg);transform-origin:50% 50%}
+.mouse-link .mr-text text{font:700 135px "Silkscreen","Pixelify Sans",monospace;text-transform:lowercase;fill:#F9216A;stroke:#23315A;stroke-width:16px;stroke-linejoin:round;paint-order:stroke fill;animation:mouseFlash 1s steps(1,end) infinite}
+@keyframes mouseFlash{0%{fill:#F9216A}50%{fill:#F3A51A}}
+.mouse-link:hover,.mouse-link:focus-visible{text-decoration:none}
+.mouse-link:hover svg{filter:brightness(1.12)}
+@media (prefers-reduced-motion:reduce){.mouse-link .mr-text text{animation:none}}
+
+/* v4.01 blinking green power light by the monitor's power button */
+.monitor-led{position:absolute;left:60.27%;top:71.94%;width:max(4px,1.05cqw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:#3dff8a;box-shadow:0 0 0 1px rgba(5,90,57,.6),0 0 6px 2px rgba(61,255,138,.75),0 0 14px 4px rgba(5,90,57,.55);animation:ledBlink 2s steps(1,end) infinite}
+@keyframes ledBlink{0%{background:#3dff8a;box-shadow:0 0 0 1px rgba(5,90,57,.6),0 0 6px 2px rgba(61,255,138,.75),0 0 14px 4px rgba(5,90,57,.55)}50%{background:#0b4d2d;box-shadow:0 0 0 1px rgba(5,90,57,.6)}}
+@media (prefers-reduced-motion:reduce){.monitor-led{animation:none}}
+
+/* v4.02 power light a little smaller */
+.monitor-led{width:max(3px,.75cqw);box-shadow:0 0 0 1px rgba(5,90,57,.6),0 0 4px 1px rgba(61,255,138,.75),0 0 9px 3px rgba(5,90,57,.55)}
+@keyframes ledBlink{0%{background:#3dff8a;box-shadow:0 0 0 1px rgba(5,90,57,.6),0 0 4px 1px rgba(61,255,138,.75),0 0 9px 3px rgba(5,90,57,.55)}50%{background:#0b4d2d;box-shadow:0 0 0 1px rgba(5,90,57,.6)}}
+
+/* v4.03 vertical volume slider to the right of the monitor (replaces "sound turns on at first tap") */
+.monitor-vol{position:absolute;left:85%;top:9.31%;width:7%;height:54.28%;display:flex;flex-direction:column;align-items:center;gap:2%;z-index:3}
+.monitor-vol[hidden]{display:none}
+.vol-ico{display:block;width:max(18px,3.1cqw);height:auto;image-rendering:pixelated;flex:none}
+.vol-slot{position:relative;flex:1 1 0;min-height:0;width:100%;container-type:size}
+.vol-range{--v:0%;position:absolute;left:50%;top:50%;width:100cqh;height:max(26px,4cqw);margin:0;transform:translate(-50%,-50%) rotate(-90deg);-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;touch-action:none}
+.vol-range:focus-visible{outline:2px solid #F3A51A;outline-offset:4px}
+.vol-range::-webkit-slider-runnable-track{height:max(9px,1.3cqw);background:linear-gradient(90deg,#055A39 0 var(--v),#0a0710 var(--v) 100%);border:2px solid #0a0710;box-shadow:inset 0 0 0 1px #4C4281,0 0 0 1px #4C4281}
+.vol-range::-moz-range-track{height:max(9px,1.3cqw);background:#0a0710;border:2px solid #0a0710;box-shadow:inset 0 0 0 1px #4C4281,0 0 0 1px #4C4281}
+.vol-range::-moz-range-progress{height:max(9px,1.3cqw);background:#055A39}
+.vol-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:max(11px,1.6cqw);height:max(24px,3.4cqw);margin-top:calc((max(9px,1.3cqw) - max(24px,3.4cqw)) / 2 - 2px);background:#c8c0ee;border:0;border-radius:0;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #6d6498,0 0 0 2px #0a0710}
+.vol-range::-moz-range-thumb{width:max(11px,1.6cqw);height:max(24px,3.4cqw);background:#c8c0ee;border:0;border-radius:0;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #6d6498,0 0 0 2px #0a0710}
+.vol-range:hover::-webkit-slider-thumb{background:#e4defa}
+.vol-range:hover::-moz-range-thumb{background:#e4defa}
+
+/* v4.04 slider polish: brighter fill, light chip behind the speaker icon, a little closer to the monitor */
+.monitor-vol{left:82%}
+.vol-ico{box-sizing:content-box;padding:3px;background:#c8c0ee;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #6d6498,0 0 0 2px #0a0710}
+.vol-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#14b06c 0 var(--v),#0a0710 var(--v) 100%)}
+.vol-range::-moz-range-progress{background:#14b06c}
+
+/* v4.05 volume icon is plain pixel art (no button chip) */
+.vol-ico{padding:0;background:none;box-shadow:none;width:max(18px,3.1cqw)}
