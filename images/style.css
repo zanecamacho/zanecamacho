@@ -1,0 +1,635 @@
+/* zanecamacho.com v3: a 1999 personal site, on purpose.
+   Dark room, lilac window chrome, fine 2px pixels, one CRT TV. */
+:root{
+  --pink:#F9216A; --emerald:#055A39; --orchid:#4C4281; --teal:#064359; --mustard:#F3A51A;
+  --cranberry:#801C1D; --purple:#6D275D; --navy:#23315A; --raspberry:#C50043;
+  --bg:#0d0614; --page:#0b0610; --ink:#12081c; --cream:#F6E7C8; --muted:#b9a9d6;
+  --chrome:#a79fd2; --chrome-hi:#e0daf4; --chrome-lo:#4a4287;
+  --u:2px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--cream); font:17px/1.45 "Pixelify Sans",ui-monospace,monospace;
+  background-color:var(--bg);
+  background-image:
+    conic-gradient(#150a21 25%,transparent 0 50%,#150a21 0 75%,transparent 0) ,
+    radial-gradient(circle at 20% 15%,#2a1346 0,transparent 45%),
+    radial-gradient(circle at 85% 70%,#1b1040 0,transparent 50%);
+  background-size:4px 4px,100% 100%,100% 100%;
+  image-rendering:pixelated; min-height:100vh; padding:18px 12px 26px;
+}
+img{image-rendering:pixelated; max-width:100%}
+a{color:var(--mustard)} a:hover{color:var(--pink)}
+:focus-visible{outline:2px dashed var(--mustard); outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--cream);color:var(--ink);padding:6px 10px;z-index:9}
+.skip:focus{left:8px;top:8px}
+.lbl,h2,h3,.nav a,.btn,.tag,.status{font-family:"Silkscreen","Pixelify Sans",monospace}
+
+/* ===== OS window ===== */
+.os{max-width:1060px;margin:0 auto;background:var(--chrome);padding:4px;
+  box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo),0 0 0 2px var(--ink),8px 8px 0 2px #000;}
+.titlebar{display:flex;align-items:center;gap:8px;padding:4px 6px;color:var(--cream);
+  background:repeating-linear-gradient(90deg,var(--orchid) 0 2px,#5a4f98 2px 4px);
+  font:700 13px "Silkscreen",monospace;letter-spacing:.5px;text-transform:lowercase}
+.titlebar img{width:18px;height:auto}
+.titlebar .sp{flex:1}
+.winbtns{display:flex;gap:4px}
+.winbtns i{width:16px;height:14px;background:var(--chrome);box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo);display:block;position:relative}
+.winbtns i:nth-child(1)::after{content:"";position:absolute;left:4px;right:4px;bottom:3px;height:2px;background:var(--ink)}
+.winbtns i:nth-child(2)::after{content:"";position:absolute;inset:3px 4px;border:2px solid var(--ink)}
+.winbtns i:nth-child(3)::after{content:"x";position:absolute;inset:-2px 0 0 0;text-align:center;color:var(--ink);font:700 12px/16px "Silkscreen"}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 4px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{display:flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:12px;text-transform:lowercase;font-weight:700;
+  padding:5px 10px 5px 8px;background:var(--chrome);box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo)}
+.nav a img{width:21px;height:auto}
+.nav a:hover,.nav a[aria-current]{background:#cfc7ee;color:var(--ink)}
+.nav a[aria-current]{box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi)}
+.addr{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;color:var(--ink);font:700 12px "Silkscreen",monospace}
+.addr span{background:#0b0610;color:var(--cream);flex:1;padding:6px 8px;box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;letter-spacing:.3px}
+
+.body{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:0;background:var(--page);
+  box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi);padding:2px;
+  background-image:conic-gradient(#120a1c 25%,transparent 0 50%,#120a1c 0 75%,transparent 0);background-size:4px 4px}
+.side{padding:12px 10px;display:flex;flex-direction:column;gap:14px;background:rgba(11,6,16,.82)}
+.side.l{border-right:2px solid var(--orchid)} .side.r{border-left:2px solid var(--orchid)}
+.lbl{font-size:12px;color:var(--pink);margin:0 0 6px;text-transform:uppercase;letter-spacing:1px}
+.golist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.golist a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--cream);padding:3px 4px;font-size:15px}
+.golist a img{width:21px;height:auto}
+.golist a:hover{background:var(--orchid)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tag{font-size:11px;color:var(--cream);padding:3px 6px;background:var(--purple);box-shadow:2px 2px 0 #000;text-transform:lowercase}
+.tag:nth-child(3n+2){background:var(--teal)} .tag:nth-child(3n){background:var(--cranberry)}
+.badges{display:flex;flex-direction:column;gap:6px}
+.b88{display:block;width:88px;height:31px;font:700 9px/1.1 "Silkscreen",monospace;text-align:center;color:var(--cream);text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;background:var(--navy);box-shadow:inset 2px 2px 0 #4c5d9a,inset -2px -2px 0 #0e1530,0 0 0 2px #000}
+.b88.b2{background:var(--emerald);box-shadow:inset 2px 2px 0 #1d8a5c,inset -2px -2px 0 #023320,0 0 0 2px #000}
+.b88.b3{background:var(--cranberry);box-shadow:inset 2px 2px 0 #b84243,inset -2px -2px 0 #4a0f10,0 0 0 2px #000}
+
+.main{padding:16px 18px 22px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.hero{display:block;width:100%;height:auto;margin:2px auto 0}
+.welcome{text-align:center;color:var(--mustard);margin:-6px 0 0;font-size:18px}
+.welcome b{color:var(--pink);font-weight:400}
+.sub{margin:0;text-align:center;color:var(--muted);font-size:14px}
+.sub a{color:var(--cream)}
+
+/* ===== CRT TV (the one thing from iCarly) ===== */
+.tvwrap{max-width:720px;width:100%;margin:6px auto 0;position:relative;padding-bottom:12px}
+.tvwrap::before,.tvwrap::after{content:"";position:absolute;bottom:0;width:48px;height:12px;background:#000;z-index:0}
+.tvwrap::before{left:12%} .tvwrap::after{right:12%}
+.tvwrap::before,.tvwrap::after{clip-path:polygon(0 0,100% 0,100% 50%,calc(100% - 4px) 50%,calc(100% - 4px) 100%,4px 100%,4px 50%,0 50%)}
+.tv{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:10px;padding:14px;background:#2a2342;
+  --c:6px;
+  clip-path:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px));
+  background-image:linear-gradient(180deg,#3d3463 0,#2a2342 8px,#2a2342 calc(100% - 8px),#17122b 100%)}
+.tvframe{position:relative;padding:8px;background:#0a0710;
+  clip-path:polygon(0 8px,2px 8px,2px 4px,4px 4px,4px 2px,8px 2px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 2px) calc(100% - 8px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 8px) calc(100% - 2px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 8px),0 calc(100% - 8px))}
+.screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45) 100%)}
+.nosig{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding-bottom:12%;text-align:center;
+  background:linear-gradient(90deg,#cfc6a8 0 14.28%,#b8a21f 0 28.56%,#0f7a8a 0 42.84%,#1f8a52 0 57.12%,#8c2f78 0 71.4%,#9b2430 0 85.68%,#2c3a7a 0);
+  font:700 13px "Silkscreen",monospace;color:#fff}
+.nosig span{background:#000;padding:4px 10px;letter-spacing:1px;text-transform:uppercase}
+.knobs{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
+.led{font:700 10px "Silkscreen",monospace;color:var(--cream);letter-spacing:1px;display:flex;align-items:center;gap:6px}
+.led::before{content:"";width:8px;height:8px;background:#ff3b6b;box-shadow:0 0 0 2px #000,0 0 8px #ff3b6b}
+.knob{width:34px;height:34px;background:#8a7fc0;border-radius:0;position:relative;
+  clip-path:polygon(0 10px,2px 10px,2px 6px,6px 6px,6px 2px,10px 2px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 2px) calc(100% - 10px),calc(100% - 2px) calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) calc(100% - 2px),calc(100% - 10px) calc(100% - 2px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 2px),6px calc(100% - 2px),6px calc(100% - 6px),2px calc(100% - 6px),2px calc(100% - 10px),0 calc(100% - 10px));
+  background-image:linear-gradient(135deg,#d9d2f0 0 30%,#8a7fc0 30% 70%,#4a4287 70%)}
+.knob::after{content:"";position:absolute;left:15px;top:4px;width:4px;height:12px;background:#12081c}
+.knob.k2::after{transform:rotate(60deg);left:15px;top:6px}
+.speaker{width:50px;height:60px;display:flex;flex-direction:column;gap:4px;margin-top:auto}
+.speaker i{display:block;height:3px;background:#0a0710;box-shadow:0 1px 0 #4a4287}
+
+/* ===== small windows ===== */
+.win{background:var(--chrome);padding:3px;box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo),0 0 0 2px #000,6px 6px 0 2px #000}
+.win>h2{margin:0;padding:3px 8px;font-size:12px;color:var(--cream);text-transform:lowercase;display:flex;justify-content:space-between;
+  background:repeating-linear-gradient(90deg,var(--c1,var(--orchid)) 0 2px,var(--c2,#5a4f98) 2px 4px)}
+.win>h2 small{font:inherit;opacity:.8}
+.win.w-pink{--c1:var(--raspberry);--c2:#d41c5a}
+.win.w-teal{--c1:var(--teal);--c2:#0b5873}
+.win.w-purple{--c1:var(--purple);--c2:#7e3470}
+.win.w-emerald{--c1:var(--emerald);--c2:#0a7048}
+.win.w-navy{--c1:var(--navy);--c2:#2c3d70}
+.win-body{background:var(--page);padding:14px;margin-top:3px;box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi)}
+.win-body h3{margin:0 0 4px;font-size:16px;color:var(--mustard)}
+.win-body p{margin:0 0 8px}
+.duo{align-items:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.about{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.about img{width:96px;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--navy);box-shadow:0 0 0 2px var(--chrome),0 0 0 4px #000,4px 4px 0 4px #000}
+.about p{margin:0}
+.now img.gif{display:block;width:100%;max-width:230px;height:auto;margin:6px 0 10px;box-shadow:0 0 0 2px var(--chrome),0 0 0 4px #000}
+.btn{display:inline-block;text-decoration:none;color:var(--ink);background:var(--chrome);font-size:12px;font-weight:700;padding:7px 12px;text-transform:lowercase;
+  box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo),0 0 0 2px #000,3px 3px 0 2px #000;margin:0 6px 6px 0}
+.btn:hover{background:#d8d1f2;color:var(--ink)} .btn:active{box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi),0 0 0 2px #000}
+.btn.hot{background:var(--pink);color:#fff;box-shadow:inset 2px 2px 0 #ff7aa6,inset -2px -2px 0 #8c0c3b,0 0 0 2px #000,3px 3px 0 2px #000}
+.btnrow{display:flex;flex-wrap:wrap;justify-content:center;margin-top:-4px}
+
+.reels{display:grid;grid-template-columns:1fr;gap:30px}
+.reels h3{margin:0 0 8px;text-align:center;font-size:16px;color:var(--mustard)}
+.stills{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.still{display:block;text-decoration:none;color:var(--cream);background:var(--chrome);padding:3px;box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo),0 0 0 2px #000,4px 4px 0 2px #000}
+.still .cap{display:block;font:700 10px "Silkscreen",monospace;color:var(--cream);background:repeating-linear-gradient(90deg,var(--orchid) 0 2px,#5a4f98 2px 4px);padding:2px 6px;text-transform:lowercase}
+.still .ph{display:block;position:relative;aspect-ratio:4/5;margin-top:3px;background:#000;overflow:hidden}
+.still .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.still .ph::after{content:"";position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.18) 25%,transparent 0 50%,rgba(0,0,0,.18) 0 75%,transparent 0);background-size:4px 4px;pointer-events:none}
+.still:hover{background:#d0c9ee}
+
+.status{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;font-size:11px;color:var(--ink)}
+.status>*{background:var(--chrome);padding:4px 8px;box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi);text-transform:lowercase}
+.status .grow{flex:1}
+.counter{display:inline-flex;gap:2px;vertical-align:middle;margin-left:6px}
+.counter b{background:#000;color:#5cff9c;font:400 14px/1 "Pixelify Sans",monospace;padding:3px 4px;box-shadow:inset 0 0 0 1px #144;text-shadow:0 0 4px #2f9}
+.foot{max-width:1060px;margin:16px auto 0;text-align:center;color:var(--muted);font-size:13px}
+
+@media (max-width:900px){
+  .body{grid-template-columns:1fr}
+  .side.l,.side.r{border:0;border-bottom:2px solid var(--orchid)}
+  .side.l{order:2} .main{order:1} .side.r{order:3;border-top:2px solid var(--orchid);border-bottom:0}
+  .golist{flex-direction:row;flex-wrap:wrap}
+  .badges{flex-direction:row;flex-wrap:wrap}
+  .duo{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{padding:10px 6px 20px;font-size:16px}
+  .main{padding:12px 8px 18px}
+  .tv{grid-template-columns:1fr;padding:10px}
+  .knobs{flex-direction:row;justify-content:space-between;padding:2px 6px 0}
+  .speaker{display:none}
+  .about{grid-template-columns:72px 1fr} .about img{width:72px}
+  .nav a{padding:5px 7px 5px 6px} .addr{display:none}
+  .titlebar .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== crawling text ===== */
+.crawl{overflow:hidden;background:#000;color:var(--mustard);font:700 15px "Silkscreen","Pixelify Sans",monospace;
+  box-shadow:0 0 0 2px var(--chrome),0 0 0 4px #000,4px 4px 0 4px #000;margin:2px 4px 0;padding:8px 0;text-transform:none}
+.crawl-track{display:flex;width:max-content;animation:crawl 60s linear infinite}
+.crawl:hover .crawl-track,.crawl:focus-within .crawl-track{animation-play-state:paused}
+.crawl-run{display:flex;flex:none;align-items:center;white-space:nowrap}
+.crawl-item{padding:0 18px} .crawl-item a{color:var(--pink)} .crawl-item strong{color:var(--cream)}
+.crawl-star{color:var(--pink)}
+@keyframes crawl{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .crawl-track{animation:none;width:auto;flex-wrap:wrap}
+  .crawl-run[aria-hidden]{display:none} .crawl-run{white-space:normal;flex-wrap:wrap}
+}
+@media (max-width:560px){.toolbar{display:none}}
+
+/* ===== CCTV monitor tweaks (v3.2) ===== */
+.tv{grid-template-columns:minmax(0,1fr)}
+.screen::after{background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 75%,rgba(0,0,0,.18) 100%)}
+.cam{position:absolute;left:18px;top:16px;z-index:3;pointer-events:none;display:flex;gap:12px;align-items:center;
+  font:700 12px "Silkscreen",monospace;color:#fff;letter-spacing:1px;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.rec{display:flex;align-items:center;gap:6px}
+.rec::before{content:"";width:8px;height:8px;background:#ff2d55;box-shadow:0 0 0 2px #000;animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ===== resume page ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rhead{margin:0 0 12px;font-size:16px}
+.rtable{width:100%;border-collapse:collapse;font-size:15px}
+.rtable th,.rtable td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:2px solid #1c1230;font-weight:400}
+.rtable tbody th{color:var(--mustard);width:30%}
+.rtable td:nth-child(2){color:var(--cream);width:28%}
+.rtable td{color:var(--muted)} .rtable small{display:block;color:#8d7fb0;font-size:12.5px}
+.rtable tr:hover{background:#160c24}
+.rlist{margin:0;padding-left:18px}
+@media (max-width:640px){
+  .rtable,.rtable tbody,.rtable tr,.rtable th,.rtable td{display:block;width:100%!important}
+  .rtable tr{padding:6px 0;border-bottom:2px solid #1c1230}
+  .rtable th,.rtable td{border:0;padding:1px 4px}
+}
+
+/* v3.5: clean video and photos, plain window titles */
+.screen::after,.still .ph::after{display:none}
+.win>h2{text-transform:none}
+
+.win>h2{text-transform:lowercase}
+
+/* ===== press box ===== */
+.pressbox{max-height:380px;overflow-y:auto;padding-right:10px;scrollbar-width:auto;scrollbar-color:var(--chrome) #1a0f2b}
+.pressbox::-webkit-scrollbar{width:16px;background:#1a0f2b}
+.pressbox::-webkit-scrollbar-thumb{background:var(--chrome);box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo)}
+.quote{margin:0 0 20px;padding:0 0 18px;border-bottom:2px dashed #3a2c63}
+.quote:last-child{border-bottom:0;margin-bottom:0}
+.quote blockquote{margin:0}
+.quote blockquote p{margin:0 0 8px;font-size:18px;line-height:1.4;color:var(--cream)}
+.quote figcaption{font-size:14px;color:var(--mustard)}
+.quote figcaption span{color:#8d7fb0;font-size:13px}
+.quote figcaption a{color:var(--pink)}
+.pressnote{margin:12px 0 0;color:#8d7fb0;font-size:13px}
+
+/* ===== avatars: no border, no shadow, light wobble on hover ===== */
+.av{display:block;height:auto;width:auto;border:0;box-shadow:none;filter:none;image-rendering:auto;transform-origin:50% 100%}
+.av-side{height:210px;max-width:100%;object-fit:contain;margin-top:auto;align-self:center}
+.spot{position:relative}
+.spot>.av-spot{position:absolute;right:18px;bottom:2px;height:170px;z-index:3}
+.av:hover,.av.is-wobbling{animation:wobble 1.2s steps(1,end) infinite}
+@keyframes wobble{0%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}100%{transform:rotate(3deg)}}
+@media (max-width:900px){.av-side{height:170px;margin-top:6px}}
+@media (max-width:560px){.spot>.av-spot{height:110px;right:8px}}
+@media (prefers-reduced-motion:reduce){.av:hover,.av.is-wobbling{animation:none}}
+.spot>.av-spot.sm{height:112px;right:24px}
+
+/* v3.9: all avatars live in the sidebars (3 left, 4 right) */
+.avs{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:16px}
+.avs .av{height:170px;max-width:100%;object-fit:contain;margin:0}
+.side.l .avs .av{height:180px}
+@media (max-width:900px){.avs{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin-top:8px}.avs .av,.side.l .avs .av{height:130px}}
+@media (max-width:560px){.avs .av,.side.l .avs .av{height:100px}}
+
+/* v3.10: 3 + 3, spread up the sidebars */
+.avs{flex:1;margin-top:0;justify-content:space-evenly;gap:18px;padding-top:24px}
+.avs .av,.side.l .avs .av{height:190px}
+@media (max-width:900px){.avs{flex:none;justify-content:center}.avs .av,.side.l .avs .av{height:130px}}
+@media (max-width:560px){.avs .av,.side.l .avs .av{height:100px}}
+
+/* v3.11: both sidebars share one grid so avatars line up row for row */
+.side{display:grid;grid-template-rows:auto 1fr;gap:0}
+.side .top{min-height:330px;display:flex;flex-direction:column;gap:14px}
+.side .avs{align-self:stretch}
+@media (max-width:900px){.side{display:flex}.side .top{min-height:0}}
+
+/* v3.19: tighter title area */
+.main{gap:14px;padding-top:12px}
+.hero{margin:0 auto}
+.crawl{margin-top:0}
+
+/* v3.20: face is its own image so it can spin */
+.hero-wrap{position:relative;width:100%;margin:0 auto}
+.hero-wrap .hero{display:block;width:100%;height:auto;margin:0}
+.hero-face{position:absolute;left:90.469%;top:2.222%;width:8.504%;height:auto;transform:rotate(-15deg);transform-origin:50% 50%;image-rendering:auto;cursor:pointer}
+.hero-face:hover,.hero-face.is-spinning{animation:faceSpin .9s steps(12,end) 1}
+@keyframes faceSpin{from{transform:rotate(-15deg)}to{transform:rotate(345deg)}}
+@media (prefers-reduced-motion:reduce){.hero-face:hover,.hero-face.is-spinning{animation:none}}
+
+/* v3.21: social links */
+.btn .bico{display:inline-block;vertical-align:-4px;width:18px;height:18px;margin-right:6px}
+
+/* v3.22: equal breathing room above, between and below the avatars */
+.side{padding-bottom:0}
+.side .top{min-height:270px}
+.avs{padding-top:0;gap:0;justify-content:space-evenly}
+@media (max-width:900px){.side{padding-bottom:12px}.side .top{min-height:0}.avs{gap:10px}}
+
+/* v3.25: casting stats box */
+.stats{margin:0;display:flex;flex-direction:column;gap:6px}
+.stats>div{background:var(--purple);box-shadow:2px 2px 0 #000;padding:5px 8px;display:flex;flex-direction:column;gap:1px}
+.stats>div:nth-child(even){background:var(--teal)}
+.stats>div:nth-child(3n){background:var(--navy)}
+.stats dt{font:700 10px "Silkscreen",monospace;color:var(--mustard);text-transform:uppercase;letter-spacing:1px}
+.stats dd{margin:0;font-size:16px;color:var(--cream)}
+
+/* v3.26: sidebars share the taller (casting stats) height so avatars still line up */
+.side .top{min-height:335px}
+@media (max-width:900px){.side .top{min-height:0}}
+
+/* v3.27: smaller casting stat boxes */
+.stats{gap:5px}
+.stats>div{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:8px;padding:3px 8px}
+.stats dt{font-size:9px}
+.stats dd{font-size:14px}
+.side .top{min-height:270px}
+@media (max-width:900px){.side .top{min-height:0}}
+
+/* ===== v3.28: one sidebar (left), hamburger menu on small screens ===== */
+.body{grid-template-columns:150px minmax(0,1fr)}
+.side .top{min-height:0}
+.avs{padding-top:14px}
+.avs .av,.side.l .avs .av{height:118px;max-width:100%;object-fit:contain}
+.avs .av:nth-child(odd){align-self:flex-start;margin-left:2px}
+.avs .av:nth-child(even){align-self:flex-end;margin-right:2px}
+.menu-btn{display:none;align-items:center;gap:8px;font:700 12px "Silkscreen",monospace;color:var(--ink);background:var(--chrome);border:0;cursor:pointer;
+  padding:6px 12px 6px 10px;text-transform:lowercase;box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo)}
+.menu-btn[aria-expanded="true"]{background:#cfc7ee;box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi)}
+.menu-btn .bars{width:16px;height:12px;background:linear-gradient(var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 7px,transparent 7px 10px,var(--ink) 10px 12px)}
+@media (max-width:900px){
+  .body{grid-template-columns:1fr}
+  .menu-btn{display:inline-flex}
+  .toolbar{display:flex}
+  .side.l{border:0;border-bottom:2px solid var(--orchid);order:-1;display:flex;flex-direction:column;padding:10px 14px}
+  .js .side.l{display:none}
+  .js .side.l.open{display:flex}
+  .main{order:0}
+  .side.l .top{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 28px}
+  .avs{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px;padding-top:12px}
+  .avs .av,.side.l .avs .av{height:68px;align-self:auto;margin:0}
+}
+@media (max-width:560px){.addr{display:none}.toolbar{padding:6px 4px}}
+
+/* v3.30 phone: address bar fills the toolbar beside the menu button */
+@media (max-width:560px){
+  .toolbar{flex-wrap:nowrap}
+  .addr{display:flex;min-width:0;flex:1;font-size:0;gap:0}
+  .addr span{font-size:11px;min-width:0}
+  .menu-btn{flex:none}
+}
+
+/* v3.32 phone: avatars spread evenly, equal gap to both sides */
+@media (max-width:900px){
+  .avs{flex-direction:row;flex-wrap:nowrap;justify-content:space-evenly;align-items:flex-end;gap:0;padding:12px 0 4px}
+  .avs .av,.side.l .avs .av{align-self:flex-end;margin:0;min-width:0}
+}
+
+/* v3.33 phone: all four page links on a single line */
+@media (max-width:900px){
+  .golist{flex-wrap:nowrap;justify-content:space-between;gap:0}
+  .golist a{gap:5px;padding:3px 2px;font-size:13px;white-space:nowrap}
+  .golist a img{width:17px}
+}
+@media (max-width:380px){.golist a{font-size:11px;gap:4px}.golist a img{width:14px}}
+
+.seek{margin-top:14px}.seek img{display:block;image-rendering:pixelated;max-width:100%;height:auto}
+
+/* v3.56 astrology icons under "about zane" */
+.leftcol{min-width:0}
+.big3{list-style:none;margin:14px 0 0;padding:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.big3 li{flex:1;min-width:0;text-align:center}
+.big3 img{display:block;width:84px;max-width:100%;height:auto;margin:0 auto 5px;image-rendering:pixelated}
+.big3 span{display:block;font:700 10px "Silkscreen","Pixelify Sans",monospace;color:var(--cream);text-transform:lowercase;letter-spacing:.3px}
+@media (max-width:380px){.big3 img{width:60px}.big3 span{font-size:9px}}
+
+/* v3.59 bigger avatars */
+.avs .av,.side.l .avs .av{height:142px}
+@media (max-width:900px){.avs .av,.side.l .avs .av{height:88px}}
+
+
+/* v3.60 seeking-representation row: avatars flank the text, sparkles twinkle; scales down as one unit on small screens */
+.seekbox{container-type:inline-size;margin:2px 0 10px}
+.seekrow{--k:min(1px,calc(100cqw / 736));display:flex;align-items:flex-end;justify-content:center;gap:calc(14*var(--k))}
+.avpair{display:flex;align-items:flex-end;gap:calc(8*var(--k));flex:none}
+.avpair .av{height:calc(70*var(--k));width:auto}
+.seekwrap{position:relative;flex:0 0 calc(416*var(--k));min-width:0}
+.seektext{display:block;width:100%;height:auto;image-rendering:pixelated}
+.twk{position:absolute;height:auto;image-rendering:pixelated;pointer-events:none;animation:twinkle 2s steps(6,end) infinite}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}30%{opacity:.2;transform:scale(.5)}55%{opacity:1;transform:scale(1.25)}75%{opacity:.6;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){.twk{animation:none}}
+
+/* v3.64 reel sound toggle: small speaker button in the TV's bottom bezel */
+.tv.has-sound{padding-bottom:46px}
+.tvsound{position:absolute;right:18px;bottom:9px;width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;
+  background:var(--chrome);box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo),0 0 0 2px #000}
+.tvsound:hover{background:#d8d1f2}
+.tvsound:active{box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi),0 0 0 2px #000}
+.tvsound img{width:24px;height:24px;image-rendering:pixelated;display:block}
+.tvsound[hidden]{display:none}
+@media (max-width:560px){.tv.has-sound{padding-bottom:42px}.tvsound{right:12px;bottom:7px}}
+
+/* v3.65 TV bezel bar: label, more-reels, speaker grill, sound button */
+.tvbar{position:absolute;left:16px;right:18px;bottom:7px;height:34px;display:flex;align-items:center;gap:12px}
+.tvlogo{font:700 12px "Silkscreen","Pixelify Sans",monospace;color:#f3a51a;text-transform:lowercase;letter-spacing:.5px;text-shadow:2px 2px 0 #4c1845;white-space:nowrap}
+.tvbar .tvmore{padding:5px 10px;font-size:11px;white-space:nowrap}
+.grill{flex:1 1 0;min-width:24px;max-width:120px;height:26px;margin-left:auto;
+  background:repeating-linear-gradient(90deg,#2a2342 0 3px,transparent 3px 7px),repeating-linear-gradient(0deg,#2a2342 0 3px,transparent 3px 7px),#0a0710}
+.tvbar .tvsound{position:static;flex:none}
+.btnrow.lower{margin-top:16px;gap:6px}
+@media (max-width:560px){.tvbar{left:10px;right:12px;gap:8px}.tvlogo{font-size:10px}.tvbar .tvmore{padding:4px 7px;font-size:10px}.grill{max-width:60px}}
+
+/* v3.66 TV bar: more-reels knob-style button left, "zane tv" centered, grill + sound right */
+.tvbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.tvbar .tvlogo{justify-self:center}
+.tvbtn{justify-self:start;display:inline-block;text-decoration:none;color:#f6e8cc;background:#3b3262;font:700 11px "Silkscreen","Pixelify Sans",monospace;text-transform:lowercase;letter-spacing:.4px;padding:7px 10px 6px;white-space:nowrap;
+  box-shadow:inset 2px 2px 0 #5d519a,inset -2px -2px 0 #1b1630,0 0 0 2px #0a0710}
+.tvbtn:hover{background:#4a3f7a;color:#fff}
+.tvbtn:active{box-shadow:inset 2px 2px 0 #1b1630,inset -2px -2px 0 #5d519a,0 0 0 2px #0a0710;padding:8px 10px 5px}
+.tvright{justify-self:end;display:flex;align-items:center;gap:12px;min-width:0}
+.tvright .grill{flex:none;width:84px;margin:0}
+@media (max-width:560px){.tvbtn{font-size:9px;padding:6px 7px 5px}.tvright{gap:8px}.tvright .grill{width:44px}.tvbar{gap:6px}}
+
+/* v3.67 sound button matches the grill height (26px) */
+.tvbar .tvsound{width:30px;height:26px}
+.tvbar .tvsound img{width:24px;height:24px}
+
+/* v3.68 window buttons: pushed right (spacer was being hijacked by the sparkle class), red / yellow / green in theme colors */
+.winbtns{margin-left:auto}
+.winbtns i{width:18px;height:16px}
+.winbtns i:nth-child(1){background:#c50043;box-shadow:inset 2px 2px 0 #f2608f,inset -2px -2px 0 #801c1d,0 0 0 1px #0a0710}
+.winbtns i:nth-child(2){background:#f3a51a;box-shadow:inset 2px 2px 0 #ffd36b,inset -2px -2px 0 #a56a08,0 0 0 1px #0a0710}
+.winbtns i:nth-child(3){background:#055a39;box-shadow:inset 2px 2px 0 #2f9a6c,inset -2px -2px 0 #022f1d,0 0 0 1px #0a0710}
+.winbtns i:nth-child(1)::after{background:#f6e8cc;left:5px;right:5px;bottom:4px}
+.winbtns i:nth-child(2)::after{border-color:#1b0f24;inset:4px 5px}
+.winbtns i:nth-child(3)::after{color:#f6e8cc;inset:-1px 0 0 0;line-height:16px}
+
+/* v3.70 hint gif is grainy on purpose; a touch wider than the old clip */
+.now img.gif.hint{max-width:256px;image-rendering:auto}
+
+/* v3.71 courier body text (pixel font stays on the art, box titles and tv labels) */
+body,.win-body,.win-body p,.crawl,.crawl *,.side a,.addr,.tvbtn,.tvlogo,.btn,.status,.lbl{font-family:"Courier New",Courier,"Cousine","Liberation Mono",monospace}
+.side a{letter-spacing:-.4px;white-space:nowrap}
+
+/* v3.72 speaker grill fills all the empty space along the bottom of the tv */
+.tvbar{display:flex;align-items:center;gap:10px}
+.tvbar>.grill{flex:1 1 0;min-width:0;max-width:none;width:auto;margin:0}
+.tvright{flex:1 1 0;min-width:0;justify-self:auto;gap:10px}
+.tvright .grill{flex:1 1 0;width:auto;min-width:0;max-width:none;margin:0}
+.tvbar .tvlogo,.tvbar .tvbtn{flex:none}
+@media (max-width:560px){.tvbar{gap:6px}.tvright{gap:6px}.tvright .grill{width:auto}}
+
+/* v3.73 "zane tv" truly centered: equal-width side groups */
+.tvbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px}
+.tvleft{display:flex;align-items:center;gap:10px;min-width:0}
+.tvleft .grill{flex:1 1 0;min-width:0;max-width:none;width:auto;margin:0}
+.tvbar .tvlogo{justify-self:center}
+@media (max-width:560px){.tvbar{gap:6px}.tvleft{gap:6px}}
+
+/* v3.74 sound control is a slide switch, same width as the more reels button */
+.tvbtn{box-sizing:border-box;width:96px;text-align:center;padding-left:0;padding-right:0}
+.tvbar .tvsound{box-sizing:border-box;position:relative;display:block;width:96px;height:26px;padding:0;background:#0a0710;overflow:hidden;
+  box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #3b3262,0 0 0 2px #0a0710;
+  font:700 9px/26px "Silkscreen","Pixelify Sans",monospace;text-transform:lowercase;color:#8d84b8;letter-spacing:.5px}
+.tvbar .tvsound::before{content:"off";position:absolute;left:12px;top:0}
+.tvbar .tvsound::after{content:"on";position:absolute;right:14px;top:0}
+.tvbar .tvsound:hover{background:#150d20}
+.tvbar .tvsound .thumb{position:absolute;left:2px;top:2px;width:46px;height:22px;display:flex;align-items:center;justify-content:center;
+  background:#c8c0ee;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #6d6498;transition:transform .18s steps(4)}
+.tvbar .tvsound .thumb img{width:20px;height:20px}
+.tvbar .tvsound[aria-pressed="true"]{background:#055a39}
+.tvbar .tvsound[aria-pressed="true"] .thumb{transform:translateX(46px)}
+@media (prefers-reduced-motion:reduce){.tvbar .tvsound .thumb{transition:none}}
+@media (max-width:560px){.tvbtn{width:76px}.tvbar .tvsound{width:76px}.tvbar .tvsound::before{left:8px}.tvbar .tvsound::after{right:10px}.tvbar .tvsound .thumb{width:36px}.tvbar .tvsound[aria-pressed="true"] .thumb{transform:translateX(36px)}}
+/* v3.74b clean knob */
+.tvbar .tvsound .thumb{box-sizing:border-box;top:2px;left:2px;width:46px;height:22px;background:#c8c0ee;border:2px solid;border-color:#fff #6d6498 #6d6498 #fff;box-shadow:none}
+.tvbar .tvsound .thumb img{display:block;width:16px;height:16px;image-rendering:pixelated;margin:0}
+.tvbar .tvsound[aria-pressed="true"] .thumb{transform:translateX(44px)}
+.tvbar .tvsound[aria-pressed="true"]::before{opacity:1}
+.tvbar .tvsound[aria-pressed="false"]::after{opacity:1}
+@media (max-width:560px){.tvbar .tvsound .thumb{width:36px}.tvbar .tvsound[aria-pressed="true"] .thumb{transform:translateX(34px)}}
+/* v3.74c knob: square pixel bevel (no mitred borders), sits above the labels */
+.tvbar .tvsound::before,.tvbar .tvsound::after{z-index:1}
+.tvbar .tvsound .thumb{z-index:2;border:0;background:
+  linear-gradient(#fff,#fff) 0 0/100% 2px no-repeat,
+  linear-gradient(#fff,#fff) 0 0/2px 100% no-repeat,
+  linear-gradient(#6d6498,#6d6498) 0 100%/100% 2px no-repeat,
+  linear-gradient(#6d6498,#6d6498) 100% 0/2px 100% no-repeat,#c8c0ee}
+.tvbar .tvsound[aria-pressed="true"] .thumb{transform:translateX(46px)}
+@media (max-width:560px){.tvbar .tvsound[aria-pressed="true"] .thumb{transform:translateX(36px)}}
+/* v3.75 switch sits in line with more reels: same height, same inset from the screen frame and the grill */
+.tvbar{left:16px;right:16px}
+.tvbar .tvsound{position:relative;right:auto;bottom:auto;height:25px;line-height:25px}
+.tvbar .tvsound::before,.tvbar .tvsound::after{line-height:25px}
+.tvbar .tvsound .thumb{height:21px}
+.tvbar .grill,.tvbar>.tvleft .grill,.tvright .grill{height:25px}
+@media (max-width:560px){.tvbar .tvsound,.tvbar .grill,.tvright .grill{height:21px;line-height:21px}.tvbar .tvsound::before,.tvbar .tvsound::after{line-height:21px}.tvbar .tvsound .thumb{height:17px}.tvbar .tvsound .thumb img{width:14px;height:14px}}
+
+/* v3.76 title: ZANE [face] CAMACHO (the O is back, face sits in the gap and overlaps a little) */
+.hero-face{left:32.82%;top:4.545%;width:8.10%}
+
+/* v3.76 body font: Lucida Console */
+body,.win-body,.win-body p,.crawl,.crawl *,.side a,.addr,.tvbtn,.tvlogo,.btn,.status,.lbl{font-family:"Lucida Console","Lucida Sans Typewriter",Monaco,"DejaVu Sans Mono",monospace}
+.side a{letter-spacing:0}
+
+/* v3.77 bigger head (25% larger), wider gap in the title to fit it */
+.hero-wrap{margin-top:1%}
+.hero-face{left:32.24%;top:-6.42%;width:9.836%}
+
+/* v3.78 face leads the "seeking representation!" line, centered under the title */
+.seekrow{align-items:center;gap:calc(10*var(--k))}
+.seekface{display:block;flex:none;height:calc(58*var(--k));width:auto;transform:rotate(-15deg);image-rendering:auto;cursor:pointer}
+
+/* v3.79 title face removed; the face before "seeking" is the same size the title face was */
+.hero-wrap{margin-top:0}
+.seekface{height:13.57cqw;max-height:104px}
+
+/* v3.80 head rocks left and right all the time, rolls once on hover; tighter spacing around the seeking row */
+@keyframes seekWobble{0%,100%{transform:rotate(-23deg)}50%{transform:rotate(-7deg)}}
+.seekface{animation:seekWobble 2.4s ease-in-out infinite;margin-block:calc(-12*var(--k))}
+.seekface:hover,.seekface.is-spinning{animation:faceSpin .9s steps(12,end) 1}
+@media (prefers-reduced-motion:reduce){.seekface,.seekface:hover,.seekface.is-spinning{animation:none}}
+.seekbox{margin:-4px 0 0}
+
+/* v3.81 head a little smaller (about 20%) */
+.seekface{height:10.9cqw;max-height:84px}
+
+/* v3.82 head + seeking row centered between the title and the press bar */
+@media (min-width:561px){.seekbox{margin:-9px 0 5px}}
+
+/* v3.83 avatars back in the sidebar, staggered left / right */
+.side .stag{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.side .stag .av{height:104px;width:auto;max-width:100%;object-fit:contain}
+.side .stag .av:nth-child(odd){align-self:flex-start;margin-left:4px}
+.side .stag .av:nth-child(even){align-self:flex-end;margin-right:4px}
+
+/* v3.84 phones/tablets: sidebar avatars are smaller and sit in one row */
+@media (max-width:900px){
+  .side .stag{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:4px;margin-top:12px}
+  .side .stag .av,.side .stag .av:nth-child(odd),.side .stag .av:nth-child(even){height:64px;align-self:flex-end;margin:0;min-width:0;max-width:none;flex:0 1 auto}
+}
+@media (max-width:420px){.side .stag .av,.side .stag .av:nth-child(odd),.side .stag .av:nth-child(even){height:54px}}
+
+/* v3.85 desktop: avatars spread evenly from the links down to the bottom of the sidebar (spacing differs per page) */
+@media (min-width:901px){
+  .side .stag{margin-top:0;height:100%;justify-content:space-evenly;gap:6px;padding:0}
+}
+
+/* v3.86 home: no sidebar. Go to / Follow links sit to the right of the TV, staggered. */
+.body.solo{grid-template-columns:minmax(0,1fr)}
+.tvrow{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:18px;align-items:center}
+.tvrow .tvwrap{margin-top:6px}
+.tvlinks{display:flex;flex-direction:column;gap:18px;padding:6px 0 12px}
+.tvlinks .lbl{margin:0 0 6px}
+.tvlinks .golist{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:3px}
+.tvlinks .golist a{font-size:15px;white-space:nowrap;padding:3px 4px;gap:8px}
+.tvlinks .golist a img{width:21px}
+.tvlinks .golist li:nth-child(even){margin-left:16px}
+@media (max-width:900px){
+  .tvrow{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tvlinks{flex-direction:row;justify-content:space-between;gap:10px;padding:0 2px 6px}
+  .tvlinks>div{flex:1 1 0;min-width:0}
+  .tvlinks .golist a{font-size:13px;gap:5px;padding:3px 2px}
+  .tvlinks .golist a img{width:17px}
+  .tvlinks .golist li:nth-child(even){margin-left:12px}
+}
+@media (max-width:380px){.tvlinks .golist a{font-size:11px;gap:4px}.tvlinks .golist a img{width:14px}.tvlinks .golist li:nth-child(even){margin-left:8px}}
+
+/* downloads row under the zodiac signs */
+.btnrow.dl{margin-top:10px;gap:6px}
+
+/* v3.87 home: TV lines up left with the about zane box; links are larger and fill the full height beside the TV */
+@media (min-width:901px){
+  .tvrow{grid-template-columns:minmax(0,1fr) 210px;align-items:stretch;gap:20px}
+  .tvrow .tvwrap{margin:6px 0 0;max-width:none}
+  .tvlinks{align-self:stretch;justify-content:space-between;gap:14px;padding:6px 0 12px}
+  .tvlinks>div{display:flex;flex-direction:column;min-height:0}
+  .tvlinks>div:first-child{flex:4 1 0}
+  .tvlinks>div:last-child{flex:3 1 0}
+  .tvlinks .lbl{font-size:15px;margin:0 0 8px}
+  .tvlinks .golist{flex:1;justify-content:space-between;gap:0}
+  .tvlinks .golist a{font-size:21px;gap:12px;padding:4px 6px}
+  .tvlinks .golist a img{width:30px}
+  .tvlinks .golist li:nth-child(even){margin-left:22px}
+}
+
+/* v3.88 bookmarks bar: site links live in the header like browser bookmarks; no sidebars anywhere */
+.bookmarks{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;padding:4px 6px;background:var(--chrome);
+  box-shadow:inset 0 2px 0 var(--chrome-lo),inset 0 -2px 0 var(--chrome-hi)}
+.bookmarks .bm-lbl{font:700 11px "Silkscreen",monospace;color:var(--ink);text-transform:lowercase;padding:0 8px 0 4px;margin-right:2px;border-right:2px solid var(--chrome-lo)}
+.bookmarks a{display:inline-flex;align-items:center;gap:6px;padding:3px 8px 3px 6px;color:var(--ink);text-decoration:none;font-size:13px;white-space:nowrap;border:2px solid transparent}
+.bookmarks a img{width:16px;height:16px;image-rendering:pixelated;object-fit:contain}
+.bookmarks a:hover,.bookmarks a:focus-visible{background:#cfc7ee;border-color:var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);outline:0}
+.bookmarks a[aria-current="page"]{background:#0b0610;color:var(--cream);border-color:var(--chrome-lo) var(--chrome-hi) var(--chrome-hi) var(--chrome-lo)}
+@media (max-width:560px){.toolbar{display:none}.bookmarks{gap:0 2px;padding:4px 3px}.bookmarks .bm-lbl{display:none}.bookmarks a{font-size:11px;gap:4px;padding:3px 5px 3px 4px}.bookmarks a img{width:14px;height:14px}}
+
+/* v3.90 contact box: say hi / email me / socials */
+.contactbody p{margin:0 0 10px}
+.contactbody .crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}
+.contactbody .crow:last-child{margin-bottom:0}
+.contactbody .clbl{font:700 13px "Silkscreen",monospace;color:var(--pink);text-transform:lowercase;min-width:92px}
+.contactbody .email{color:var(--mustard);font-size:17px;word-break:break-all}
+.contactbody .csoc{display:flex;flex-wrap:wrap;gap:2px 6px}
+@media (max-width:560px){.contactbody .clbl{min-width:0;flex:0 0 100%}}
+
+/* v3.91 contact link scrolls smoothly to the contact box; socials stay on one line */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#contact{scroll-margin-top:10px}
+.contactbody .csoc{flex-wrap:nowrap;gap:6px;min-width:0}
+.contactbody .csoc .btn{white-space:nowrap;margin:0}
+@media (max-width:560px){
+  .contactbody .csoc{width:100%;gap:4px}
+  .contactbody .csoc .btn{font-size:10px;padding:5px 6px;gap:4px;flex:0 1 auto;min-width:0}
+  .contactbody .csoc .btn .bico{width:13px;height:13px}
+}
+@media (max-width:360px){.contactbody .csoc .btn{font-size:9px;padding:4px 4px}}
+
+/* v3.92 gradient background for the main window (jewel tones, darkest at the bottom) */
+.body,.body.solo{background:linear-gradient(180deg,#2a2060 0%,#3a1a5c 22%,#2b1450 45%,#14183c 72%,#0b0610 100%)}
+.main{background:transparent}
+
+/* v3.93 gradient starts darker */
+.body,.body.solo{background:linear-gradient(180deg,#1b1442 0%,#27133f 22%,#1d0f3a 45%,#101433 72%,#0b0610 100%)}
+
+/* v3.94 title ripple (drawn by script.js; the plain image stays underneath as the fallback) */
+.hero-wrap .hero-ripple{position:absolute;left:0;top:-9.0909%;width:100%;height:118.1818%;pointer-events:none}
+.hero-wrap .hero.rippled{visibility:hidden}
+
+/* v3.95 home: the big 3 sit in the contact box's empty right side; download buttons are larger and fill the about zane width */
+.contactbody{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.contactbody .ctxt{flex:1 1 360px;min-width:0}
+.contactbody .big3{margin:0;flex:0 1 330px;min-width:0;gap:10px}
+@media (max-width:980px){.contactbody .big3{flex:1 1 100%;margin-top:6px;justify-content:center;gap:28px}.contactbody .big3 li{flex:0 0 108px}}
+.btnrow.dl{display:flex;flex-wrap:nowrap;justify-content:stretch;gap:10px;margin:14px 0 0}
+.btnrow.dl .btn{flex:1 1 0;min-width:0;text-align:center;font-size:15px;padding:13px 8px;white-space:nowrap}
+@media (max-width:420px){.btnrow.dl{gap:6px}.btnrow.dl .btn{font-size:12px;padding:12px 4px}}
+
+/* v3.96 big 3 centered in the space between the end of the tiktok button and the right edge of the contact box */
+@media (min-width:981px){
+  .contactbody{flex-wrap:nowrap;justify-content:flex-start;gap:0}
+  .contactbody .ctxt{flex:0 0 auto}
+  .contactbody .big3{flex:1 1 0;justify-content:center;gap:28px;margin:0 -14px 0 0;padding:0 8px}
+  .contactbody .big3 li{flex:0 0 108px}
+}
+@media (max-width:560px){.contactbody .big3{gap:8px}.contactbody .big3 li{flex:1 1 0;min-width:0}}
+
+/* v3.97 phones: the big 3 sit under the contact box instead of inside it */
+.big3-out{display:none}
+@media (max-width:560px){
+  .contactbody .big3-in{display:none}
+  .big3-out{display:flex;margin:6px 0 0;padding:0 6px;gap:8px}
+  .big3-out li{flex:1 1 0;min-width:0}
+}
