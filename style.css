@@ -213,7 +213,8 @@ a{color:var(--mustard)} a:hover{color:var(--pink)}
 .win>h2{text-transform:lowercase}
 
 /* ===== press box ===== */
-.pressbox{max-height:380px;overflow-y:auto;padding-right:10px;scrollbar-width:auto;scrollbar-color:var(--chrome) #1a0f2b}
+.pressbox{max-height:380px;overflow-y:scroll;padding-right:10px}
+@supports not selector(::-webkit-scrollbar){.pressbox{scrollbar-width:auto;scrollbar-color:var(--chrome) #1a0f2b}}
 .pressbox::-webkit-scrollbar{width:16px;background:#1a0f2b}
 .pressbox::-webkit-scrollbar-thumb{background:var(--chrome);box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo)}
 .quote{margin:0 0 20px;padding:0 0 18px;border-bottom:2px dashed #3a2c63}
@@ -1019,3 +1020,11 @@ img[src*="still-"],.about img,.still .ph img{image-rendering:auto}
 @media (min-width:561px){
   .contactbody.ct3 .email{display:inline-flex;align-items:center;min-height:var(--btnh,34px)}
 }
+
+/* v4.49 press box: always-visible chunky scroll bar on the right (webkit styling now actually applies) */
+.pressbox::-webkit-scrollbar{width:18px;background:#1a0f2b;border-left:2px solid #3a2c63}
+.pressbox::-webkit-scrollbar-track{background:#1a0f2b}
+.pressbox::-webkit-scrollbar-thumb{background:var(--chrome);min-height:48px;box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo),0 0 0 2px #000}
+.pressbox::-webkit-scrollbar-button{display:block;height:18px;background:var(--chrome);box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo)}
+/* v4.50 press scroll bar: just one square at each end */
+.pressbox::-webkit-scrollbar-button:start:increment,.pressbox::-webkit-scrollbar-button:end:decrement{display:none;height:0}
