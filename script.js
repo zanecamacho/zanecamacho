@@ -159,3 +159,13 @@
   });
   el.textContent = ""; el.appendChild(out);
 })();
+
+// Resume page: the pretend "download pdf? yes / no" box. "yes" downloads (it is a real download link); "no" does nothing
+// except press itself in. Whichever was clicked last stays pressed.
+(function () {
+  var yes = document.getElementById("fp-yes"), no = document.getElementById("fp-no");
+  if (!yes || !no) return;
+  function press(on, off) { on.setAttribute("aria-pressed", "true"); off.setAttribute("aria-pressed", "false"); }
+  yes.addEventListener("click", function () { press(yes, no); });
+  no.addEventListener("click", function () { press(no, yes); });
+})();

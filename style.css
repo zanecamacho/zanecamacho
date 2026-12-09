@@ -928,3 +928,71 @@ img[src*="still-"],.about img,.still .ph img{image-rendering:auto}
 /* v4.34 starburst moves up with the lettering (same 3.9cqw); the buttons re-centre in the freed space */
 .monitor-side .snd-burst{margin-top:calc(max(8px,2.4cqw) - 3.9cqw)}
 @media (max-width:380px){.monitor-side .snd-burst{margin-top:calc(max(4px,1.4cqw) - 3.9cqw)}}
+
+/* v4.35 resume page: a pretend pop-up ("download pdf? yes / no") that sits over the resume box and the top of the regional theatre box. It is part of the page, not a real pop-up. */
+.rbox{position:relative}
+.rbox>.win-body{padding-bottom:70px}
+.fakepop{position:absolute;right:18px;bottom:-58px;z-index:4;width:min(250px,calc(100% - 36px));background:var(--chrome);padding:3px;
+  box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo),0 0 0 2px #000,5px 5px 0 2px #000}
+.fp-title{display:flex;align-items:center;gap:6px;padding:2px 6px;color:#fff;background:linear-gradient(90deg,#23315A,#064359 55%,#4C4281);font:700 12px/16px "Silkscreen","Pixelify Sans",monospace;text-transform:lowercase}
+.fp-ico{flex:none;width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #3dff8a}
+.fp-body{display:flex;align-items:center;gap:10px;padding:12px 12px 8px;color:var(--ink)}
+.fp-body img{flex:none;width:21px;height:auto}
+.fp-body p{margin:0;font:700 14px/1.2 "Silkscreen","Pixelify Sans",monospace;text-transform:lowercase;color:var(--ink)}
+.fp-btns{display:flex;justify-content:center;gap:12px;padding:0 12px 10px}
+.fp-btn{box-sizing:border-box;display:block;width:76px;padding:6px 0;text-align:center;text-decoration:none;cursor:pointer;border:0;color:var(--ink);background:var(--chrome);
+  font:700 13px/1.1 "Silkscreen","Pixelify Sans",monospace;text-transform:lowercase;box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo),0 0 0 2px #000}
+.fp-btn:hover{background:#d8d1f2}
+.fp-btn[aria-pressed="true"]{background:#b4a9e6;box-shadow:inset 2px 2px 0 var(--chrome-lo),inset -2px -2px 0 var(--chrome-hi),0 0 0 2px #000;padding-top:7px;padding-bottom:5px}
+.fp-btn:focus-visible{outline:2px dotted #000;outline-offset:3px}
+@media (max-width:560px){.fakepop{right:10px;width:min(240px,calc(100% - 20px))}.fp-body p{font-size:13px}}
+
+/* v4.36 pop-up sits lower: bottom of the resume box, the gap, the pink title bar, and the first credit's company text */
+.fakepop{right:24px;bottom:-84px}
+@media (max-width:560px){.fakepop{right:10px;bottom:-84px}}
+
+/* v4.37 pop-up sits mostly inside the resume box, only its bottom edge dips onto the next box; wider for the longer question */
+.fakepop{right:24px;bottom:-12px;width:min(270px,calc(100% - 36px))}
+@media (max-width:560px){.fakepop{right:10px;bottom:-12px;width:min(260px,calc(100% - 20px))}.rbox>.win-body{padding-bottom:128px}}
+@media (max-width:560px){.rbox>.win-body{padding-bottom:102px}}
+
+/* v4.38 desktop: the pop-up is about 30% larger */
+@media (min-width:1100px){
+  .fakepop{width:350px;padding:4px;right:28px}
+  .fp-title{font-size:15px;line-height:20px;padding:3px 8px;gap:8px}
+  .fp-ico{border-width:6px 0 6px 10px}
+  .fp-body{gap:12px;padding:16px 16px 10px}
+  .fp-body img{width:28px}
+  .fp-body p{font-size:18px}
+  .fp-btns{gap:16px;padding:0 16px 14px}
+  .fp-btn{width:100px;padding:8px 0;font-size:16px}
+  .fp-btn[aria-pressed="true"]{padding-top:9px;padding-bottom:7px}
+}
+@media (min-width:561px) and (max-width:1099px){.rbox>.win-body{padding-bottom:102px}}
+
+/* v4.39 desktop: pop-up 8px lower */
+@media (min-width:1100px){.fakepop{bottom:-20px}}
+
+/* v4.40 name at the top of the resume box */
+.rname{margin:0 0 6px;font-size:30px;line-height:1.1;font-weight:700;color:var(--mustard);letter-spacing:.02em}
+@media (max-width:560px){.rname{font-size:24px}.rbox>.win-body{padding-bottom:136px}}
+@media (min-width:561px) and (max-width:1099px){.rbox>.win-body{padding-bottom:136px}}
+
+/* v4.41 phones: a slimmer pop-up that sits to the right of the words "regional theatre", resume box trimmed to fit it */
+@media (max-width:560px){
+  .fakepop{right:8px;bottom:-34px;width:clamp(150px,calc(100% - 150px),200px);padding:3px}
+  .fp-title{font-size:11px;line-height:14px;padding:2px 5px}
+  .fp-body{gap:8px;padding:9px 8px 6px;align-items:center}
+  .fp-body img{width:18px}
+  .fp-body p{font-size:12px;line-height:1.2}
+  .fp-btns{gap:8px;padding:0 8px 8px}
+  .fp-btn{width:76px;font-size:13px}
+  .rbox>.win-body{padding-bottom:84px}
+}
+@media (max-width:380px){.fp-btn{width:62px;font-size:12px}.fp-btns{gap:6px}}
+
+/* v4.42 phones: pop-up 6px further left, resume box trimmed again */
+@media (max-width:560px){.fakepop{right:14px}.rbox>.win-body{padding-bottom:66px}}
+
+/* v4.43 phones: pop-up 5px higher so a thin line of the pink title bar shows beneath its shadow */
+@media (max-width:560px){.fakepop{bottom:-29px}}
