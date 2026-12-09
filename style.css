@@ -1015,3 +1015,7 @@ img[src*="still-"],.about img,.still .ph img{image-rendering:auto}
   .contactbody.ct3>.crow{flex:0 0 auto}
   .contactbody.ct3 .email{word-break:normal;white-space:nowrap}
 }
+/* v4.47 email link centred on the same row as the social buttons */
+@media (min-width:561px){
+  .contactbody.ct3 .email{display:inline-flex;align-items:center;min-height:var(--btnh,34px)}
+}
