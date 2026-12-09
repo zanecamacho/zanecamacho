@@ -996,3 +996,22 @@ img[src*="still-"],.about img,.still .ph img{image-rendering:auto}
 
 /* v4.43 phones: pop-up 5px higher so a thin line of the pink title bar shows beneath its shadow */
 @media (max-width:560px){.fakepop{bottom:-29px}}
+
+/* v4.44 two-box rows: the shorter box stretches with its neighbour, so its body fills it (no thick lavender strip at the bottom) */
+.duo>.win{display:flex;flex-direction:column}
+.duo>.win>.win-body{flex:1}
+
+/* v4.45 media/resume contact: three columns kept, tops aligned so "email me:" and "socials:" sit on one line */
+@media (min-width:561px){
+  .contactbody.ct3{align-items:flex-start}
+  .contactbody.ct3>p,.contactbody.ct3>.crow{margin:0}
+  .contactbody.ct3>.crow{flex-direction:column;align-items:flex-start;gap:8px}
+  .contactbody.ct3>p:first-child{padding-top:0}
+}
+/* v4.46 spacing for the three contact columns */
+@media (min-width:561px){
+  .contactbody.ct3{gap:14px 36px;justify-content:flex-start}
+  .contactbody.ct3>p:first-child{flex:1 1 180px;min-width:0}
+  .contactbody.ct3>.crow{flex:0 0 auto}
+  .contactbody.ct3 .email{word-break:normal;white-space:nowrap}
+}
