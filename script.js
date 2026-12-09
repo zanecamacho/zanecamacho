@@ -29,27 +29,32 @@
     if (yt && auto && box.id === "reel-player") wireSound(f);
   });
 
-  // Home reel: volume panel beside the monitor (slider + Mute checkbox). Browsers keep a video silent until the visitor
-  // does something, so the reel autoplays muted with the slider already at 50%. Unchecking Mute (or moving the slider)
-  // turns the sound on at that level.
+  // Home reel: sound switch beside the monitor. Browsers keep a video silent until the visitor does something, so the
+  // reel autoplays muted at 50% and the switch turns the sound on (and off again).
   function wireSound(frame) {
     var wrap = document.getElementById("vol-wrap");
-    var range = document.getElementById("vol");
-    var mute = document.getElementById("vol-mute");
-    if (!wrap || !range || !mute) return;
+    var sw = document.getElementById("snd");
+    if (!wrap || !sw) return;
+    var icon = sw.querySelector("img");
+    var label = document.getElementById("snd-label");
     function send(func, args) {
       try { frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*"); } catch (e) {}
     }
-    function level() { return parseInt(range.value, 10) || 0; }
-    function apply() {
-      if (mute.checked || level() === 0) { send("mute"); return; }
-      send("setVolume", [level()]); send("unMute"); send("playVideo");
+    // The button says what a click will do: "sound on" while muted, "sound off" while playing.
+    function show(on) {
+      sw.setAttribute("aria-pressed", on ? "true" : "false");
+      sw.setAttribute("aria-label", on ? "Turn reel sound off" : "Turn reel sound on");
+      if (label) label.textContent = on ? "sound off" : "sound on";
+      if (icon) icon.src = on ? "images/icon-vol-on.png" : "images/icon-vol-off.png";
     }
-    range.addEventListener("input", function () { if (mute.checked && level() > 0) mute.checked = false; apply(); });
-    mute.addEventListener("change", apply);
-    function preset() { send("setVolume", [level()]); }
+    sw.addEventListener("click", function () {
+      var on = sw.getAttribute("aria-pressed") !== "true";
+      show(on);
+      if (on) { send("setVolume", [50]); send("unMute"); send("playVideo"); } else { send("mute"); }
+    });
+    function preset() { send("setVolume", [50]); }
     frame.addEventListener("load", function () { preset(); setTimeout(preset, 800); setTimeout(preset, 2200); });
-    wrap.hidden = false;
+    sw.hidden = false;
   }
 })();
 
@@ -134,4 +139,23 @@
     window.requestAnimationFrame(draw);
   }
   if (img.complete) start(); else img.addEventListener("load", start);
+})();
+
+// "musical theatre reel" callout: each letter gets its own delay so the text bounces and shimmers like early-web WordArt.
+(function () {
+  var el = document.getElementById("callout-text");
+  if (!el) return;
+  var n = 0, out = document.createDocumentFragment();
+  el.textContent.split(" ").forEach(function (word, w) {
+    var wrap = document.createElement("span");
+    wrap.className = "cw";
+    word.split("").forEach(function (ch) {
+      var l = document.createElement("span");
+      l.className = "cl"; l.textContent = ch; l.style.setProperty("--i", n++);
+      wrap.appendChild(l);
+    });
+    out.appendChild(wrap);
+    if (w < 2) out.appendChild(document.createTextNode(" "));
+  });
+  el.textContent = ""; el.appendChild(out);
 })();
