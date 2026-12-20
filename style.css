@@ -1028,3 +1028,59 @@ img[src*="still-"],.about img,.still .ph img{image-rendering:auto}
 .pressbox::-webkit-scrollbar-button{display:block;height:18px;background:var(--chrome);box-shadow:inset 2px 2px 0 var(--chrome-hi),inset -2px -2px 0 var(--chrome-lo)}
 /* v4.50 press scroll bar: just one square at each end */
 .pressbox::-webkit-scrollbar-button:start:increment,.pressbox::-webkit-scrollbar-button:end:decrement{display:none;height:0}
+
+/* ===== v5.0 calm home (index only, body.calm): one focal point, less motion, fewer colours ===== */
+body.calm .tvrow{display:block;margin-top:26px}
+body.calm .tvrow .monitorwrap{max-width:800px;margin:0 auto}
+body.calm .morereels{display:block;width:max-content;margin:14px auto 0;font:700 15px "Silkscreen","Pixelify Sans",monospace;text-transform:lowercase;color:#F3A51A;text-decoration:none;border-bottom:2px solid #F3A51A;padding-bottom:2px}
+body.calm .morereels:hover,body.calm .morereels:focus-visible{color:#fff;border-color:#fff;outline:0}
+/* sound badge: smaller, and still until someone points at it */
+body.calm .snd-burst{width:max(48px,11cqw)}
+body.calm .snd-burst .sb-burst{animation-play-state:paused}
+body.calm .snd-burst:not([aria-pressed="true"]):hover .sb-burst,body.calm .snd-burst:not([aria-pressed="true"]):focus-visible .sb-burst{animation-play-state:running}
+/* sparkles: slow and quiet */
+body.calm .tsp{animation-duration:3s!important}
+/* downloads live under the about box now */
+body.calm .about .btnrow.dl{display:flex;grid-column:1/-1;align-self:end;margin:18px 0 0}
+/* more air between sections */
+body.calm .duo{margin-top:44px}
+body.calm #contact{margin-top:44px}
+/* v5.1 about box on desktop: bigger headshot, text a touch larger so the box feels full */
+@media (min-width:901px){
+  body.calm .about{grid-template-columns:150px 1fr;gap:20px}
+  body.calm .about>img{width:150px}
+  body.calm .about p{font-size:17px;line-height:1.5}
+}
+/* v5.2 home: media-player window instead of the computer */
+body.calm .homeplayer{container-type:inline-size;max-width:800px;margin:30px auto 0}
+body.calm .homeplayer .reel-callout{display:flex;flex-direction:column;align-items:center;gap:0;width:min(44cqw,360px);margin:0 auto 14px;position:static}
+body.calm .homeplayer .watch-my{align-self:flex-start;margin-left:2cqw;top:0}
+body.calm .homeplayer .reel-art{width:100%;transform:rotate(-2deg);transform-origin:center}
+body.calm .mpwrap{position:relative}
+body.calm .mpwrap .mplayer{max-width:none;margin:0}
+body.calm .mpwrap .snd-burst{position:absolute;right:-3.5cqw;bottom:-5.5cqw;width:max(56px,11.5cqw);margin:0;z-index:3}
+body.calm .morereels{margin-top:max(34px,6cqw)}
+@media (max-width:560px){body.calm .mpwrap .snd-burst{right:-2px;bottom:-34px;width:56px}body.calm .morereels{margin-top:36px}}
+body.calm .homeplayer{width:100%}
+body.calm .homeplayer{max-width:720px;margin-top:22px}
+body.calm .homeplayer .reel-callout{width:min(40cqw,290px);margin-bottom:10px}
+/* v5.3 home player: plain, starts paused, same width as the boxes below */
+body.calm .homeplayer{max-width:none;margin-top:26px}
+/* v5.4 phones/tablets (stacked layout): the same 28px between every block */
+@media (max-width:900px){
+  body.calm .homeplayer{margin-top:14px}
+  body.calm .duo{margin-top:14px;gap:28px}
+  body.calm #contact{margin-top:14px}
+}
+/* v5.5 about box: bigger headshot, text wraps around it */
+body.calm .about{grid-template-columns:minmax(0,1fr);gap:0}
+body.calm .about-txt{grid-column:1/-1;display:flow-root}
+body.calm .about-txt>img{float:left;width:112px;margin:0 16px 8px 0}
+body.calm .about-txt p{margin:0;font-size:16px;line-height:1.5}
+@media (min-width:901px){
+  body.calm .about-txt>img{width:190px;margin:0 22px 10px 0}
+  body.calm .about-txt p{font-size:17px}
+}
+/* v5.6 about headshot a bit bigger on phones */
+@media (max-width:900px){body.calm .about-txt>img{width:140px}}
+@media (max-width:380px){body.calm .about-txt>img{width:120px}}
