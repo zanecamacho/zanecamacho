@@ -23,7 +23,6 @@
     f.src = src;
     f.title = "Zane Camacho reel";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
     box.innerHTML = "";
     box.appendChild(f);
     if (yt && auto && box.id === "reel-player") wireSound(f);
@@ -38,7 +37,7 @@
     var icon = sw.querySelector("img");
     var label = document.getElementById("snd-label");
     function send(func, args) {
-      try { frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*"); } catch (e) {}
+      try { frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "https://www.youtube-nocookie.com"); } catch (e) {}
     }
     // The button says what a click will do: "sound on" while muted, "sound off" while playing.
     function show(on) {
